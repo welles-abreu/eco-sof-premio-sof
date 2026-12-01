@@ -16,8 +16,8 @@ Versão 2.0 (Rigor Anti-Superestimação):
 5. Três intervenções simples e objetivas com preservação integral das políticas públicas:
    - Intervenção 1 (Micro): Trava Interquartil / Adesão a Atas Centralizadas (Conservador & Moderado).
    - Intervenção 2 (Micro): Consolidação Semestral de Microcompras (Ganho de Escala).
-   - Intervenção 3 (Macro - SIOP): Recalibração Preventiva de Empoçamento Crônico Trienal (2023–2025)
-     na Ação 2000 / GND 3, garantindo Máximo Liquidado do Triênio + 10% de margem de segurança.
+   - Intervenção 3 (Macro - SIOP): Remanejamento Tempestivo de Crédito Nunca Empenhado (2023–2025)
+     na Ação 2000 / GND 3, preservando 100% do valor empenhado e dos Restos a Pagar (+10% do saldo).
 6. Cruzamento Micro (Compras.gov.br codigoOrgao) x Macro (SIOP codigo_uo).
 """
 

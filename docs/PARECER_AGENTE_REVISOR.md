@@ -1,7 +1,7 @@
 # Parecer Independente de Integridade — Agente 6 (Auditor / Revisor)
 
 **Status Final:** **APROVADO** (`8/8` verificações aprovadas)  
-**Data/Hora UTC:** `2026-12-01T01:45:31Z`  
+**Data/Hora UTC:** `2026-12-01T01:58:15Z`  
 **Script Auditor:** [`src/agents/agente_revisor.py`](../src/agents/agente_revisor.py)
 
 ## Resumo das Verificações Executadas

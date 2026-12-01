@@ -2,7 +2,7 @@
 
 **Projeto:** **ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo**  
 **Tempo Total:** **5 minutos (300 segundos)** · **8 Slides**  
-**Versão Interativa com Cronômetro e Gráficos:** [`presentation/slides_5min.html`](slides_5min.html)  
+**Versão Interativa com Cronômetro e Gráficos:** [slides_5min.html (GitHub)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html) · [Abrir Deck no Navegador (HTMLPreview)](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html)  
 **Repositório GitHub (Código, Dados, Dashboard e Relatórios):** [https://github.com/welles-abreu/eco-sof-premio-sof](https://github.com/welles-abreu/eco-sof-premio-sof)
 
 ---
@@ -78,13 +78,20 @@
 
 ---
 
-## Slide 7 — Entrega Aberta, Dashboard, Auditoria e Reprodutibilidade (3:55 – 4:35 · 40s)
-**Mensagem-chave:** *Não é um conceito em papel — é um software aberto pronto, testado e auditado.*
-- **Código Python/PowerShell + Testes Automatizados:** [`src/main.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py) | [`tests/test_ecosop.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py)
-- **Bases Abertas Prontas (CSV + Excel 8 abas + JSON):** [`data/outputs/`](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs)
-- **Dashboard Interativo HTML5 (funciona offline e na web):** [`dashboard/index.html`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html)
-- **Parecer do Agente Revisor Independente:** [`docs/PARECER_AGENTE_REVISOR.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md)
-- **Relatório Completo & Glossário:** [`docs/RELATORIO_COMPLETO.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md) | [`docs/GLOSSARIO_DE_DADOS.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md)
+## Slide 7 — Entrega Aberta, Auditoria e Catálogo Completo de Links Públicos (3:55 – 4:35 · 40s)
+**Mensagem-chave:** *Não é um conceito em papel — é um software aberto pronto, testado, auditado e 100% acessível no GitHub.*
+- **Programa & Multiagentes:**
+  - [Orquestrador `src/main.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py) · [Pasta dos 6 Agentes (`src/agents/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/src/agents) · [Testes (`tests/test_ecosop.py`)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py)
+  - [`AGENTS.md` (Especificação Técnica)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md) · [`agentes.md` (Versão em Português)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md)
+- **Bases de Dados Abertas (0 PII) & Metadados SHA-256:**
+  - [Bases Saneadas (`data/processed/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed) · [Bases Analíticas (`data/outputs/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs)
+  - [Excel Consolidado (8 abas)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx) · [Sumário JSON](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/sumario_executivo_ecosop.json) · [Metadados & Auditoria (`data/metadata/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/metadata)
+- **Visualizações, Infográfico & Dashboard Interativo:**
+  - [Dashboard HTML5 (`dashboard/index.html`)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html) · [Abrir Dashboard no Navegador (HTMLPreview)](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html)
+  - [Infográfico PNG](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png) · [Infográfico SVG](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.svg) · [Galeria dos 5 Gráficos (`visuals/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/visuals)
+- **Documentação Completa & Controle Independente:**
+  - [Proposta Prêmio SOF](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md) · [Relatório Técnico Completo](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md) · [Glossário de Dados](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md)
+  - [Relatório LGPD & Segurança](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md) · [Parecer do Agente Revisor (8/8 APROVADO)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md)
 - **Fala sugerida (40s):** *"Tudo o que apresentei está 100% aberto e reproduzível no GitHub com custo zero de licença: scripts de coleta, bases saneadas em CSV e Excel, dashboard interativo, glossário completo, relatório técnico e o parecer do nosso Agente Revisor que reconciliou cada centavo e verificou zero vazamento de dados pessoais."*
 
 ---
