@@ -1,0 +1,10 @@
+codigoItemCatalogo,nomeCurtoEcoSof,grupoCusteioEcoSof,n_compras_homogeneas,n_estratos,n_orgaos,n_uasgs,n_ufs,gasto_total_brl,mediana_preco,q1_preco,q3_preco,n_acima_q3,n_anomalias_iforest,economia_conservadora_brl,economia_moderada_brl,economia_escala_brl,pct_economia_conservadora,pct_economia_moderada
+463581,Cafe Torrado Moido Superior,Copa e Cozinha,151,8,37,67,24,52121139.94,21.71,15.655000000000001,32.489999999999995,38,7,2536631.48,3711442.69,90218.15,4.87,7.12
+606523,Cafe Torrado Moido Tipo Unico,Copa e Cozinha,157,6,59,101,26,16779159.64,20.0,15.34,26.0,41,10,645462.14,1543422.5899999999,144311.22,3.85,9.2
+445485,Agua Mineral Sem Gas Retornavel,Copa e Cozinha,182,2,79,118,26,3827607.13,11.0,8.0125,15.27,46,10,230804.84,309765.98,105657.67,6.03,8.09
+461889,Papel A4 75g Alvura Superior,Expediente,169,3,78,135,26,9383773.58,23.2,21.22,25.97,42,11,159363.38999999998,267396.92,55297.0,1.7,2.85
+419219,Copo Descartavel 200ml ABNT,Copa e Cozinha,150,5,52,103,23,4204358.68,5.109999999999999,4.0024999999999995,84.0,33,11,132779.4,226562.04,15706.01,3.16,5.39
+463996,Acucar Refinado Branco,Copa e Cozinha,162,6,64,104,22,2771725.52,4.99,4.15,8.532499999999999,42,9,114130.95,135294.54,2552.98,4.12,4.88
+396196,Desinfetante Quaternario Amonio 50%,Higiene e Limpeza,137,3,25,87,21,765251.6,3.95,2.53,6.87,34,11,106081.41,140962.25,12997.64,13.86,18.42
+461828,Papel A4 75g pH Alcalino,Expediente,177,3,56,121,25,11312301.96,22.95,20.99,25.0,42,13,101815.09,167786.44,61709.08,0.9,1.48
+481018,Esponja de Limpeza La de Aco,Higiene e Limpeza,137,6,59,112,25,181078.94,1.9,1.6,2.5,34,12,6328.49,8877.86,2400.52,3.49,4.9

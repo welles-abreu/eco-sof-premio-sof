@@ -1,0 +1,16 @@
+# Arquivos brutos com campos sensíveis/MEI pré-saneamento LGPD (NUNCA versionar)
+data/raw/compras_pesquisa_preco_bruto_nao_publicar.json
+
+# Python / ambiente
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Sistema operacional / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

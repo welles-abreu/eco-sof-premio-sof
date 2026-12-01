@@ -1,0 +1,110 @@
+{
+  "agente": "agente_lgpd",
+  "timestamp_utc": "2026-11-30T22:01:59Z",
+  "base_legal": [
+    "Lei nº 12.527/2011 (Lei de Acesso à Informação - LAI): transparência ativa de dados orçamentários e de compras públicas.",
+    "Lei nº 13.709/2018 (LGPD), Art. 6º, III (Necessidade / Minimização): limitação do tratamento ao mínimo necessário para a finalidade pública.",
+    "Lei nº 13.709/2018 (LGPD), Art. 7º, § 3º e § 4º: tratamento de dados públicos respeitando finalidade, boa-fé e interesse público.",
+    "Lei nº 13.709/2018 (LGPD), Art. 46: medidas técnicas de segurança e privacidade desde a concepção (Privacy by Design)."
+  ],
+  "diagnostico_pre_saneamento_compras_bruto": {
+    "total_registros_brutos": 1800,
+    "duplicados_idCompraItem_removidos": 27,
+    "registros_fornecedor_cpf_11_digitos": 1,
+    "registros_fornecedor_padrao_mei_nome_pessoa_fisica": 204,
+    "ocorrencias_email_em_objeto_livre": 0,
+    "ocorrencias_telefone_em_objeto_livre": 0,
+    "ocorrencias_cpf_em_objeto_livre": 0,
+    "achado_relevante": "Foram identificados 204 registros de fornecedores com padrão de MEI (expondo nome civil de pessoa física na razão social) e 1 identificadores de 11 dígitos (CPF) na base bruta do Compras.gov.br. Todos foram integralmente expurgados via política de allowlist antes da geração da base pública derivada."
+  },
+  "campos_expurgados": {
+    "niFornecedor": "Identificador fiscal de fornecedor (pode conter CPF de PF ou CNPJ de MEI); desnecessário para análise de eficiência orçamentária por órgão.",
+    "nomeFornecedor": "Razão social/nome do fornecedor; em Microempreendedores Individuais (MEI) expõe o nome civil completo de pessoa natural.",
+    "objetoCompra": "Campo de texto livre de editais; pode eventualmente citar nomes de servidores/fiscais, e-mails ou telefones institucionais/pessoais.",
+    "descricaoDetalhadaItem": "Campo de texto livre redundante com descricaoItem padronizada do CATMAT."
+  },
+  "campos_mantidos_allowlist": [
+    "idCompraItem",
+    "idCompra",
+    "dataCompra",
+    "dataResultado",
+    "modalidade",
+    "forma",
+    "codigoItemCatalogo",
+    "nomeCurtoEcoSof",
+    "grupoCusteioEcoSof",
+    "descricaoItem",
+    "siglaUnidadeFornecimento",
+    "nomeUnidadeFornecimento",
+    "capacidadeUnidadeFornecimento",
+    "siglaUnidadeMedida",
+    "quantidade",
+    "precoUnitario",
+    "codigoUasg",
+    "nomeUasg",
+    "codigoOrgao",
+    "nomeOrgao",
+    "estado",
+    "municipio",
+    "codigoMunicipio",
+    "poder",
+    "esfera",
+    "codigoClasse",
+    "nomeClasse",
+    "codigoPdm",
+    "nomePdm",
+    "marca"
+  ],
+  "controle_versionamento": {
+    "arquivo_bruto_ignorado_git": "data/raw/compras_pesquisa_preco_bruto_nao_publicar.json",
+    "regra_gitignore_ativa": true,
+    "validacao_tls_coleta": "TLS 1.2+ com verificação estrita pelo repositório de certificados confiáveis do sistema operacional."
+  },
+  "auditoria_pos_saneamento": [
+    {
+      "base": "compras_publico_saneado_lgpd.csv",
+      "registros_verificados": 1773,
+      "colunas_verificadas": 31,
+      "ocorrencias_pos_saneamento": {
+        "cpf_formatado": 0,
+        "email": 0,
+        "telefone": 0,
+        "mei_padrao": 0
+      },
+      "detalhes_criticos": [],
+      "status_conformidade": "APROVADO_ZERO_PII"
+    },
+    {
+      "base": "siop_acao2000_gnd3_publico.csv",
+      "registros_verificados": 466,
+      "colunas_verificadas": 12,
+      "ocorrencias_pos_saneamento": {
+        "cpf_formatado": 0,
+        "email": 0,
+        "telefone": 0,
+        "mei_padrao": 0
+      },
+      "detalhes_criticos": [],
+      "status_conformidade": "APROVADO_ZERO_PII"
+    },
+    {
+      "base": "siop_acao2000_elem30_publico.csv",
+      "registros_verificados": 440,
+      "colunas_verificadas": 12,
+      "ocorrencias_pos_saneamento": {
+        "cpf_formatado": 0,
+        "email": 0,
+        "telefone": 0,
+        "mei_padrao": 0
+      },
+      "detalhes_criticos": [],
+      "status_conformidade": "APROVADO_ZERO_PII"
+    }
+  ],
+  "hashes_integridade_sha256": {
+    "data/processed/compras_publico_saneado_lgpd.csv": "24EF78FC81C9DB100077E9D4D4CC8163F2ECECD8AA23F899F2A7705B8FC0CA6E",
+    "data/processed/siop_acao2000_gnd3_publico.csv": "D462AE61231EEBCEDF5D6C79B1E33ABB5C49D21005A7B2043D0F532946E35F90",
+    "data/processed/siop_acao2000_elem30_publico.csv": "7EDEA4877E7384F50F8CEA65CB88595126F01C3DBDB1AB3BF4E08F1350A36BE8"
+  },
+  "parecer_lgpd": "CONFORME — ZERO DADOS PESSOAIS NAS BASES PUBLICADAS"
+}

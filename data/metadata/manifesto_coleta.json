@@ -1,0 +1,104 @@
+{
+    "timestamp_local":  "2026-11-30T18:59:55-03:00",
+    "agente":  "agente_coleta",
+    "fontes":  [
+                   {
+                       "orgao":  "Secretaria de Orçamento Federal (SOF) / Ministério do Planejamento e Orçamento (MPO)",
+                       "recorte":  "Ação 2000 (Administração da Unidade), GND 3 (Outras Despesas Correntes) e Elemento 30 (Material de Consumo), Exercícios 2023-2026",
+                       "url":  "https://www1.siop.planejamento.gov.br/sparql/",
+                       "nome":  "SIOP Dados Abertos (Orçamento Federal - SPARQL)",
+                       "documentacao":  "https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos"
+                   },
+                   {
+                       "resumo_por_item":  [
+                                               {
+                                                   "codigo_catmat":  "461889",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Expediente",
+                                                   "nome_curto":  "Papel A4 75g Alvura Superior",
+                                                   "total_disponivel_api_federal":  979
+                                               },
+                                               {
+                                                   "codigo_catmat":  "461828",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Expediente",
+                                                   "nome_curto":  "Papel A4 75g pH Alcalino",
+                                                   "total_disponivel_api_federal":  666
+                                               },
+                                               {
+                                                   "codigo_catmat":  "463581",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Copa e Cozinha",
+                                                   "nome_curto":  "Cafe Torrado Moido Superior",
+                                                   "total_disponivel_api_federal":  401
+                                               },
+                                               {
+                                                   "codigo_catmat":  "606523",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Copa e Cozinha",
+                                                   "nome_curto":  "Cafe Torrado Moido Tipo Unico",
+                                                   "total_disponivel_api_federal":  644
+                                               },
+                                               {
+                                                   "codigo_catmat":  "445485",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Copa e Cozinha",
+                                                   "nome_curto":  "Agua Mineral Sem Gas Retornavel",
+                                                   "total_disponivel_api_federal":  6560
+                                               },
+                                               {
+                                                   "codigo_catmat":  "463996",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Copa e Cozinha",
+                                                   "nome_curto":  "Acucar Refinado Branco",
+                                                   "total_disponivel_api_federal":  561
+                                               },
+                                               {
+                                                   "codigo_catmat":  "419219",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Copa e Cozinha",
+                                                   "nome_curto":  "Copo Descartavel 200ml ABNT",
+                                                   "total_disponivel_api_federal":  585
+                                               },
+                                               {
+                                                   "codigo_catmat":  "396196",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Higiene e Limpeza",
+                                                   "nome_curto":  "Desinfetante Quaternario Amonio 50%",
+                                                   "total_disponivel_api_federal":  440
+                                               },
+                                               {
+                                                   "codigo_catmat":  "481018",
+                                                   "registros_coletados":  200,
+                                                   "grupo_custeio":  "Higiene e Limpeza",
+                                                   "nome_curto":  "Esponja de Limpeza La de Aco",
+                                                   "total_disponivel_api_federal":  555
+                                               }
+                                           ],
+                       "recorte":  "Compras da esfera Federal (esfera=F), até 200 registros mais recentes por item CATMAT (9 itens de custeio administrativo).",
+                       "orgao":  "Secretaria de Gestão e Inovação (SEGES) / Ministério da Gestão e da Inovação em Serviços Públicos (MGI)",
+                       "nome":  "API de Dados Abertos Compras.gov.br (Módulo Pesquisa de Preço - Materiais)",
+                       "url":  "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial",
+                       "documentacao":  "https://dadosabertos.compras.gov.br/swagger-ui/index.html"
+                   }
+               ],
+    "timestamp_utc":  "2026-11-30T21:59:55Z",
+    "arquivos":  [
+                     {
+                         "arquivo":  "data/raw/siop_acao2000_gnd3_2023_2026.csv",
+                         "registros":  466,
+                         "sha256":  "E505D88D8F3591DE300C73F2DD3AF79348F23580B93783ABC9F58A3EFEC2260F"
+                     },
+                     {
+                         "arquivo":  "data/raw/siop_acao2000_elem30_2023_2026.csv",
+                         "registros":  440,
+                         "sha256":  "3FE1CE59A3E44BFE3B7FFC3AC0E7597E464EF3EB6EBDA6E9BE7ADF6A4914F569"
+                     },
+                     {
+                         "arquivo":  "data/raw/compras_pesquisa_preco_bruto_nao_publicar.json",
+                         "registros":  1800,
+                         "sha256":  "0D58F1B67F461605FBCB8E51F297BCAFA6EE2187F184D3F75825E088CC30ED8F",
+                         "nota_lgpd":  "Arquivo bruto local mantido em .gitignore por conter nomeFornecedor/niFornecedor de MEIs; somente a base saneada pelo Agente LGPD é publicada."
+                     }
+                 ]
+}

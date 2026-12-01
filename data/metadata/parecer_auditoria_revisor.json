@@ -1,0 +1,49 @@
+{
+  "agente": "agente_revisor",
+  "timestamp_utc": "2026-12-01T01:45:31Z",
+  "parecer_final": "APROVADO",
+  "checks_aprovados": 8,
+  "total_checks": 8,
+  "verificacoes": [
+    {
+      "verificacao": "Reconciliacao_Gasto_Micro",
+      "aprovado": true,
+      "detalhe": "df_homog=101,346,396.99 | itens=101,346,396.99 | uf=101,346,396.99 | json=101,346,396.99"
+    },
+    {
+      "verificacao": "Reconciliacao_Economia_Q3",
+      "aprovado": true,
+      "detalhe": "df_homog=4,033,397.19 | itens=4,033,397.19 | json=4,033,397.19"
+    },
+    {
+      "verificacao": "Reconciliacao_SIOP_2025",
+      "aprovado": true,
+      "detalhe": "Dotacao 2025 SIOP=12,552,290,272.00 | json=12,552,290,272.00"
+    },
+    {
+      "verificacao": "Trava_Protecao_Politicas_Publicas",
+      "aprovado": true,
+      "detalhe": "UOs elegiveis=14, violacoes teto<empenhado=0, remanejavel=R$ 66,857,144.40"
+    },
+    {
+      "verificacao": "Auditoria_Independente_Zero_PII",
+      "aprovado": true,
+      "detalhe": "Verificados 15 arquivos CSV publicos; falhas=0"
+    },
+    {
+      "verificacao": "Integridade_SHA256_Bases_Saneadas",
+      "aprovado": true,
+      "detalhe": "compras_publico_saneado_lgpd.csv: OK; siop_acao2000_gnd3_publico.csv: OK; siop_acao2000_elem30_publico.csv: OK"
+    },
+    {
+      "verificacao": "Protecao_Gitignore_Arquivo_Bruto",
+      "aprovado": true,
+      "detalhe": "Arquivo bruto com nomeFornecedor/MEI explicitamente bloqueado no .gitignore"
+    },
+    {
+      "verificacao": "Completude_Entregaveis_Obrigatorios",
+      "aprovado": true,
+      "detalhe": "Presentes 27/27 artefatos; faltantes=[]"
+    }
+  ]
+}
