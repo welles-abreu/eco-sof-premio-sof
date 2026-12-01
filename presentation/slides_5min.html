@@ -7,168 +7,337 @@
   <style>
     :root {
       --navy: #0F294A; --blue: #1E5AA8; --teal: #0F766E; --green: #15803D;
-      --amber: #D97706; --red: #DC2626; --bg: #0B192C; --card: #FFFFFF;
-      --text: #1E293B; --muted: #475569; --border: #CBD5E1;
+      --amber: #B45309; --red: #B91C1C; --bg: #0B192C; --card: #FFFFFF;
+      --text: #0F172A; --muted: #334155; --border: #CBD5E1;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px 22px; min-height: 0; }
-    .slide { display: none; width: 100%; max-width: 1380px; height: 100%; max-height: 820px; background: var(--card); border-radius: 16px; padding: 30px 42px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); flex-direction: column; justify-content: space-between; overflow: auto; }
+    html { font-size: 16px; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 12px 18px; min-height: 0;
+    }
+    .slide {
+      display: none; width: 100%; max-width: 1520px; height: 100%;
+      background: var(--card); border-radius: 14px; padding: 26px 36px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      flex-direction: column; justify-content: space-between; overflow-y: auto;
+    }
     .slide.active { display: flex; }
     .slide.cover { background: linear-gradient(135deg, var(--navy) 0%, #153E70 65%, #0F766E 100%); color: #fff; }
-    .tag { display: inline-block; font-size: 0.90rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 14px; border-radius: 999px; background: #E0F2FE; color: var(--navy); margin-bottom: 10px; }
-    .cover .tag { background: rgba(255,255,255,0.18); color: #CCFBF1; border: 1px solid rgba(255,255,255,0.3); }
-    h1 { margin: 0 0 14px; font-size: 2.65rem; line-height: 1.15; }
-    h2 { margin: 0 0 12px; font-size: 1.82rem; line-height: 1.2; color: var(--navy); }
-    p.lead { font-size: 1.14rem; line-height: 1.45; color: var(--muted); margin: 0 0 12px; }
-    .cover p.lead { color: #E2E8F0; max-width: 1020px; font-size: 1.30rem; line-height: 1.45; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+
+    .tag {
+      display: inline-block; font-size: 0.95rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 6px 14px; border-radius: 999px;
+      background: #E0F2FE; color: var(--navy); margin-bottom: 10px;
+    }
+    .cover .tag { background: rgba(255,255,255,0.18); color: #CCFBF1; border: 1px solid rgba(255,255,255,0.35); }
+
+    h1 { margin: 0 0 14px; font-size: 2.75rem; line-height: 1.15; }
+    h2 { margin: 0 0 12px; font-size: 1.95rem; line-height: 1.2; color: var(--navy); }
+    p.lead { font-size: 1.22rem; line-height: 1.48; color: var(--muted); margin: 0 0 14px; }
+    .cover p.lead { color: #E2E8F0; max-width: 1120px; font-size: 1.38rem; line-height: 1.48; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: stretch; }
+    .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .box { background: #F8FAFC; border: 1px solid var(--border); border-left: 5px solid var(--teal); border-radius: 10px; padding: 16px 18px; }
+
+    .box {
+      background: #F8FAFC; border: 1px solid var(--border);
+      border-left: 6px solid var(--teal); border-radius: 10px; padding: 16px 18px;
+    }
     .box.blue { border-left-color: var(--blue); }
     .box.green { border-left-color: var(--green); }
     .box.amber { border-left-color: var(--amber); }
     .box.red { border-left-color: var(--red); }
-    .box h3 { margin: 0 0 8px; font-size: 1.16rem; color: var(--navy); }
-    .box p, .box li { margin: 4px 0; font-size: 1.04rem; line-height: 1.42; color: var(--text); }
-    .big-num { font-size: 2.15rem; font-weight: 800; color: var(--navy); margin: 6px 0; }
-    img.chart { width: 100%; max-height: 410px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
-    .sources { font-size: 0.90rem; color: var(--muted); border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
-    .cover .sources { color: #CBD5E1; border-top-color: rgba(255,255,255,0.2); }
-    a { color: var(--blue); font-weight: 600; text-decoration: none; }
+    .box h3 { margin: 0 0 8px; font-size: 1.22rem; color: var(--navy); }
+    .box p, .box li { margin: 5px 0; font-size: 1.12rem; line-height: 1.44; color: var(--text); }
+
+    .gloss {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-left: 6px solid var(--blue);
+      border-radius: 10px; padding: 12px 16px; margin-top: 10px;
+      font-size: 1.06rem; line-height: 1.44; color: #1E293B;
+    }
+    .gloss strong.g-title { color: var(--navy); display: block; margin-bottom: 4px; font-size: 1.10rem; }
+    .cover .gloss {
+      background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.28);
+      border-left-color: #5EEAD4; color: #F1F5F9;
+    }
+    .cover .gloss strong.g-title { color: #99F6E4; }
+
+    .big-num { font-size: 2.25rem; font-weight: 800; color: var(--navy); margin: 4px 0 6px; }
+
+    .chart-wrap {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+    }
+    img.chart { width: 100%; max-height: 490px; object-fit: contain; display: block; }
+
+    .agent-card {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .agent-head {
+      padding: 10px 14px; color: #fff; font-weight: 800; font-size: 1.08rem;
+    }
+    .agent-body { padding: 12px 14px; font-size: 1.05rem; line-height: 1.42; color: var(--text); }
+
+    ul.clean { padding-left: 20px; margin: 6px 0; }
+    ul.clean li { margin-bottom: 8px; font-size: 1.08rem; line-height: 1.42; }
+
+    code { background: #E2E8F0; color: #0F294A; padding: 2px 6px; border-radius: 5px; font-size: 0.95em; font-weight: 700; }
+    .cover code { background: rgba(255,255,255,0.2); color: #CCFBF1; }
+
+    .sources {
+      font-size: 0.96rem; color: var(--muted); border-top: 1px solid #E2E8F0;
+      padding-top: 10px; margin-top: 12px; display: flex; flex-wrap: wrap;
+      gap: 12px; justify-content: space-between; align-items: center;
+    }
+    .cover .sources { color: #CBD5E1; border-top-color: rgba(255,255,255,0.25); }
+    a { color: var(--blue); font-weight: 700; text-decoration: none; }
     .cover a { color: #99F6E4; }
     a:hover { text-decoration: underline; }
-    .controls { background: #0F294A; color: #fff; padding: 10px 28px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--teal); font-size: 0.98rem; }
-    .controls button { background: #1E5AA8; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; margin-right: 6px; }
+
+    .controls {
+      background: #0F294A; color: #fff; padding: 10px 26px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 3px solid var(--teal); font-size: 1.04rem;
+    }
+    .controls button {
+      background: #1E5AA8; color: #fff; border: none; padding: 9px 18px;
+      border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1.0rem; margin-right: 6px;
+    }
     .controls button:hover { background: var(--teal); }
-    .timer { font-family: monospace; font-size: 1.15rem; font-weight: 700; background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 8px; }
-    ul.clean { padding-left: 20px; margin: 6px 0; }
-    ul.clean li { margin-bottom: 6px; font-size: 1.02rem; line-height: 1.4; }
+    .timer {
+      font-family: monospace; font-size: 1.25rem; font-weight: 800;
+      background: rgba(255,255,255,0.14); padding: 6px 14px; border-radius: 8px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-2, .grid-2-eq, .grid-3 { grid-template-columns: 1fr; }
+      html { font-size: 14px; }
+    }
   </style>
 </head>
 <body>
 <div class="stage">
 
-  <!-- SLIDE 1 -->
+  <!-- SLIDE 1: CAPA DIDÁTICA -->
   <section class="slide cover active">
     <div>
-      <span class="tag">Prêmio SOF · Soluções em Dados Orçamentários · Pitch 5 Minutos</span>
+      <span class="tag">Prêmio SOF · Soluções em Dados Orçamentários · Apresentação de 5 Minutos</span>
       <h1>ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo</h1>
-      <p class="lead">Arquitetura <strong>Multiagentes Especialistas</strong> integrando <strong>Dados Abertos do SIOP</strong> e do <strong>Compras.gov.br</strong> para gerar economia real e espaço fiscal com <strong>0% de corte em políticas públicas finalísticas</strong>.</p>
-      <div class="grid-3" style="margin-top:28px;">
-        <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#5EEAD4; color:#fff;">
-          <h3 style="color:#99F6E4;">Pilar Micro (Preços)</h3>
+      <p class="lead">
+        Usamos <strong>Inteligência Artificial explicável</strong> e <strong>dados abertos oficiais</strong> para encontrar desperdícios na compra de materiais de escritório e no orçamento administrativo — <strong>economizando dinheiro público sem cortar 1% dos serviços ao cidadão</strong>.
+      </p>
+
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="box" style="background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.28); border-left-color:#5EEAD4; color:#fff;">
+          <h3 style="color:#99F6E4;">1. Economia nas Compras</h3>
           <div class="big-num" style="color:#fff;">R$ 4,03 a 6,51 mi</div>
-          <p style="color:#E2E8F0;">3,98% a 6,43% na cesta real (1.422 compras) · 100% vol. mantido</p>
+          <p style="color:#E2E8F0;">3,98% a 6,43% de economia em 1.422 compras reais, mantendo <strong>100% da quantidade comprada</strong>.</p>
         </div>
-        <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#34D399; color:#fff;">
-          <h3 style="color:#A7F3D0;">Pilar Macro (SIOP)</h3>
+        <div class="box" style="background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.28); border-left-color:#34D399; color:#fff;">
+          <h3 style="color:#A7F3D0;">2. Crédito Ocioso no Orçamento</h3>
           <div class="big-num" style="color:#fff;">R$ 66,86 milhões</div>
-          <p style="color:#E2E8F0;">Remanejáveis em 14 UOs (saldo nunca empenhado) · 100% empenhado preservado</p>
+          <p style="color:#E2E8F0;">Verba parada que caduca sem uso em 14 órgãos — realocável sem tocar em nenhum contrato ativo.</p>
         </div>
-        <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#FBBF24; color:#fff;">
-          <h3 style="color:#FDE68A;">LGPD & Integridade</h3>
-          <div class="big-num" style="color:#fff;">0 PII Publicado</div>
-          <p style="color:#E2E8F0;">204 MEIs + 1 CPF expurgados · 6 Agentes + Revisor Independente</p>
+        <div class="box" style="background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.28); border-left-color:#FBBF24; color:#fff;">
+          <h3 style="color:#FDE68A;">3. Proteção Total de Dados (LGPD)</h3>
+          <div class="big-num" style="color:#fff;">0 Dados Pessoais</div>
+          <p style="color:#E2E8F0;">204 MEIs (nomes civis) e 1 CPF encontrados nos dados brutos foram removidos antes da publicação.</p>
         </div>
+      </div>
+
+      <div class="gloss" style="margin-top:18px;">
+        <strong class="g-title">Em português claro (Conceitos-chave desta apresentação):</strong>
+        <strong>• SOF (Secretaria de Orçamento Federal):</strong> órgão do Ministério do Planejamento que organiza o Orçamento da União. &nbsp;|&nbsp;
+        <strong>• Ação 2000 (Administração da Unidade):</strong> conta orçamentária usada para manter o funcionamento administrativo dos órgãos (papel, café, limpeza, energia) — por isso, melhorar essa conta <strong>nunca corta vacinas, escolas ou benefícios</strong>.
       </div>
     </div>
     <div class="sources">
-      <span>Repositório GitHub: <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">github.com/welles-abreu/eco-sof-premio-sof</a></span>
+      <span>Repositório Público: <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">github.com/welles-abreu/eco-sof-premio-sof</a></span>
       <span>Slide 1/8 · Tempo alvo: 0:25</span>
     </div>
   </section>
 
-  <!-- SLIDE 2 -->
+  <!-- SLIDE 2: PROBLEMA DUPLO + DIDÁTICA -->
   <section class="slide">
     <div>
       <span class="tag">1 · O Problema Público (0:25 – 1:00)</span>
-      <h2>Orçamento (SIOP) e Compras (Compras.gov.br) não conversam — e o desperdício mora nos dois lados</h2>
+      <h2>Quem planeja o Orçamento (SIOP) e quem compra na ponta (Compras.gov.br) não conversam</h2>
       <div class="grid-2" style="margin-top:10px;">
-        <div>
-          <div class="box red" style="margin-bottom:14px;">
-            <h3>Dimensão Micro (Ponta das Compras — Compras.gov.br)</h3>
-            <p>Órgãos federais pagam preços muito dispersos pelo <strong>exatamente mesmo item CATMAT</strong> (mesma embalagem, capacidade e ano). Nas compras avulsas (<code>SISPP</code>), o sobrepreço conservador é <strong>9,73%</strong> — <strong>3,4× maior</strong> que em Atas (<code>SISRP</code>, 2,90%).</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="box red">
+            <h3>Na Ponta (Compras.gov.br): Preços Muito Diferentes para o Mesmo Produto</h3>
+            <p>Órgãos diferentes pagam preços muito distantes pelo <strong>mesmo item</strong> (ex.: mesmo pacote de café ou resma de papel). Quando compram de forma isolada (<code>SISPP</code>), o sobrepreço é de <strong>9,73%</strong> — <strong>3,4 vezes maior</strong> do que quando usam Atas compartilhadas (<code>SISRP</code>, 2,90%).</p>
           </div>
           <div class="box amber">
-            <h3>Dimensão Macro (Orçamento — SIOP Ação 2000 / GND 3)</h3>
-            <p>Em 2025, a Ação <strong>2000</strong> empenhou <strong>98,93%</strong> dos <strong>R$ 12,55 bi</strong> (os R$ 2,85 bi até o pago são Restos a Pagar de contratos em curso), mas deixou <strong>R$ 134,37 mi nunca empenhados</strong> que caducaram.</p>
+            <h3>No Orçamento (SIOP): Dinheiro Reservado Que Caduca Sem Uso</h3>
+            <p>Em 2025, dos <strong>R$ 12,55 bilhões</strong> da Ação 2000, <strong>98,93%</strong> foram comprometidos com contratos. Mas <strong>R$ 134,37 milhões</strong> nunca foram sequer empenhados e perderam a validade no fim do ano.</p>
+          </div>
+          <div class="gloss" style="margin-top:0;">
+            <strong class="g-title">Glossário rápido:</strong>
+            <strong>SIOP:</strong> sistema oficial onde está o Orçamento Federal. &nbsp;|&nbsp;
+            <strong>Empenhado:</strong> reserva feita para pagar um contrato. &nbsp;|&nbsp;
+            <strong>Restos a Pagar (R$ 2,85 bi):</strong> contratos em andamento que serão pagos depois — <em>não</em> são sobra! Nossa análise foca só no dinheiro que <strong>nunca foi empenhado</strong>.
           </div>
         </div>
-        <div>
+        <div class="chart-wrap">
           <img class="chart" src="../visuals/fig2_siop_execucao_empocamento.png" alt="Execução SIOP Ação 2000" />
         </div>
       </div>
     </div>
     <div class="sources">
-      <span>Fontes: <a href="https://www1.siop.planejamento.gov.br/sparql/" target="_blank">SIOP SPARQL (SOF/MPO)</a> · <a href="https://dadosabertos.compras.gov.br/swagger-ui/index.html" target="_blank">API Compras.gov.br (SEGES/MGI)</a></span>
+      <span>Fontes oficiais: <a href="https://www1.siop.planejamento.gov.br/sparql/" target="_blank">SIOP SPARQL (SOF/MPO)</a> · <a href="https://dadosabertos.compras.gov.br/swagger-ui/index.html" target="_blank">API Compras.gov.br (MGI)</a></span>
       <span>Slide 2/8 · Tempo alvo: 0:35</span>
     </div>
   </section>
 
-  <!-- SLIDE 3 -->
+  <!-- SLIDE 3: ARQUITETURA MULTIAGENTES NATIVA + LGPD -->
   <section class="slide">
     <div>
-      <span class="tag">2 · Arquitetura Multiagentes & LGPD (1:00 – 1:45)</span>
-      <h2>6 Agentes Especialistas Auditáveis + Escudo LGPD com Evidência Real</h2>
-      <img class="chart" src="../visuals/infografico_processo_ecosop.png" alt="Infográfico Multiagentes ECO-SOF" style="max-height:455px;" />
+      <span class="tag">2 · Arquitetura Multiagentes &amp; LGPD (1:00 – 1:45)</span>
+      <h2>6 Agentes Especialistas Trabalhando em Linha de Montagem Auditável</h2>
+      <div class="grid-3" style="margin-top:8px;">
+        <div class="agent-card">
+          <div class="agent-head" style="background:#0F294A;">Agente 1 · Arquiteto Orçamentário</div>
+          <div class="agent-body">Define as regras da SOF: foca só na <strong>despesa-meio (Ação 2000)</strong> e cria a regra de proteção que proíbe cortar entregas ao cidadão.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-head" style="background:#1E5AA8;">Agente 2 · Engenheiro de Coleta</div>
+          <div class="agent-body">Baixa automaticamente os dados oficiais do <strong>SIOP</strong> (2023–2026) e do <strong>Compras.gov.br</strong> (1.800 compras), gerando assinatura digital (<code>SHA-256</code>).</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-head" style="background:#0F766E;">Agente 3 · Guardião LGPD</div>
+          <div class="agent-body">Flagrou <strong>204 MEIs (com nome de pessoa física)</strong> e <strong>1 CPF</strong> nos dados brutos oficiais e apagou tudo antes da publicação.</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-head" style="background:#0369A1;">Agente 4 · Cientista de Dados &amp; IA</div>
+          <div class="agent-body">Compara só compras idênticas, detecta preços fora da curva com IA explicável e cruza Compras × Orçamento (SIOP).</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-head" style="background:#B45309;">Agente 5 · Visualização &amp; Painel</div>
+          <div class="agent-body">Gera os 6 gráficos, o infográfico e o <strong>Dashboard Interativo</strong> lendo direto dos números calculados (sem digitação manual).</div>
+        </div>
+        <div class="agent-card">
+          <div class="agent-head" style="background:#15803D;">Agente 6 · Auditor / Revisor</div>
+          <div class="agent-body">Confere todas as contas centavo por centavo, verifica <strong>0 dados pessoais</strong> e aprova (8/8 checks) antes de ir para o GitHub.</div>
+        </div>
+      </div>
+
+      <div class="gloss" style="margin-top:12px;">
+        <strong class="g-title">O que significa LGPD na prática aqui?</strong>
+        Mesmo em dados abertos públicos, pequenos empreendedores (<strong>MEI</strong>) aparecem com o <strong>nome completo da pessoa física</strong> na razão social. Pela <strong>LGPD (Lei nº 13.709/2018)</strong>, só devemos manter o mínimo necessário (<em>Allowlist</em>): como queremos medir a eficiência do <em>órgão público</em> (e não expor pessoas), removemos nomes e CPFs de fornecedores na origem.
+      </div>
     </div>
     <div class="sources">
-      <span>Docs: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md" target="_blank">Relatório LGPD</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank">Lei nº 13.709/2018 (LGPD)</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm" target="_blank">LAI</a></span>
+      <span>Ver infográfico completo: <a href="https://welles-abreu.github.io/eco-sof-premio-sof/visuals/infografico_processo_ecosop.png" target="_blank">Abrir Infográfico (Alta Resolução)</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md" target="_blank">Relatório LGPD</a></span>
       <span>Slide 3/8 · Tempo alvo: 0:45</span>
     </div>
   </section>
 
-  <!-- SLIDE 4 -->
+  <!-- SLIDE 4: RIGOR ANTI-SUPERESTIMAÇÃO + IA EXPLICÁVEL -->
   <section class="slide">
     <div>
-      <span class="tag">3 · Rigor Anti-Superestimação & IA Explicável (1:45 – 2:20)</span>
-      <h2>Estratificação em 5 Chaves + Segregação Cadastral + IQR/MAD + Isolation Forest</h2>
-      <img class="chart" src="../visuals/fig1_dispersao_economia_catmat.png" alt="Economia por item CATMAT e SISPP vs SISRP" />
-      <p class="lead" style="font-size:1.06rem; margin-top:8px;">
-        <strong>Rigor metodológico:</strong> Comparamos somente compras idênticas em <code>CATMAT | Unidade | Capacidade | Medida | Ano</code> (42 estratos, 1.422 compras em 27 UFs). <strong>82 possíveis divergências cadastrais</strong> (&gt;3× ou &lt;0,33× da mediana) foram segregadas e excluídas da economia para evitar inflação artificial. <strong>94 anomalias</strong> confirmadas via <em>Isolation Forest</em>.
-      </p>
+      <span class="tag">3 · Rigor Metodológico &amp; IA Explicável (1:45 – 2:20)</span>
+      <h2>Comparação Justa ("Maçã com Maçã") + IA Que Explica Cada Alerta</h2>
+      <div class="grid-2" style="margin-top:8px;">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="box blue">
+            <h3>Como evitamos números exagerados?</h3>
+            <p>Um erro comum é misturar pacote de 500 g com 1 kg, ou preços de 2024 com 2026. Por isso, só comparamos compras <strong>100% iguais</strong> em 5 chaves: <strong>Item CATMAT + Embalagem + Tamanho + Medida + Ano</strong>.</p>
+            <p><strong>82 registros</strong> com suspeita de erro de cadastro (preço 3× maior ou menor que a mediana, como caixa lançada como unidade) foram <strong>separados fora da economia</strong>.</p>
+          </div>
+          <div class="gloss" style="margin-top:0;">
+            <strong class="g-title">Conceitos estatísticos e de IA explicados:</strong>
+            <ul class="clean" style="margin-top:4px;">
+              <li><strong>Mediana e Q3 (3º Quartil):</strong> se ordenarmos os preços do menor ao maior, a <em>Mediana</em> é o preço do meio; o <em>Q3</em> separa os <strong>25% mais caros</strong> (onde está o maior desperdício).</li>
+              <li><strong>Isolation Forest (IA):</strong> algoritmo de aprendizado de máquina que encontra <strong>94 compras anômalas</strong> combinando preço e quantidade — sem ser "caixa-preta".</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <img class="chart" src="../visuals/fig1_dispersao_economia_catmat.png" alt="Economia por item CATMAT e SISPP vs SISRP" />
+        </div>
+      </div>
     </div>
     <div class="sources">
-      <span>Links: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/agents/agente_analise.py" target="_blank">agente_analise.py</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md" target="_blank">Glossário de Dados</a></span>
+      <span>Links: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/agents/agente_analise.py" target="_blank">agente_analise.py</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md" target="_blank">Glossário de Dados Completo</a></span>
       <span>Slide 4/8 · Tempo alvo: 0:35</span>
     </div>
   </section>
 
-  <!-- SLIDE 5 -->
+  <!-- SLIDE 5: INOVAÇÃO MATRIZ MICRO x MACRO -->
   <section class="slide">
     <div>
       <span class="tag">4 · Inovação Inédita (2:20 – 3:05)</span>
-      <h2>Matriz Estratégica ECO-SOF: Cruzamento Direto Micro (Compras) × Macro (SIOP)</h2>
-      <img class="chart" src="../visuals/fig4_matriz_ecosop_micro_macro.png" alt="Matriz Micro x Macro ECO-SOF" />
-      <p class="lead" style="font-size:1.06rem; margin-top:8px;">
-        Ligação oficial via chave <code>codigoOrgao = codigo_uo</code> (<strong>9 órgãos com ≥ 5 compras homogêneas</strong>): distingue cirurgicamente órgãos que demandam <strong>Ação Integrada</strong> (PF, Exército, IMBEL), <strong>Foco Macro</strong> (EMBRAPA, Aeronáutica, EBSERH) e <strong>Benchmark</strong> (Marinha, FIOCRUZ, Presidência).
-      </p>
+      <h2>Matriz ECO-SOF: Cruzando Pela 1ª Vez Quem Compra Caro com Quem Empenha Mal</h2>
+      <div class="grid-2" style="margin-top:8px;">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="box">
+            <h3>Por que isso é inédito?</h3>
+            <p>Ligamos o código do órgão comprador no <strong>Compras.gov.br</strong> ao código da Unidade Orçamentária no <strong>SIOP</strong> (nos 9 órgãos com ≥ 5 compras na amostra). Assim, a SOF sabe exatamente qual remédio aplicar em cada órgão:</p>
+            <ul class="clean">
+              <li><strong>Ação Dupla (ex.: Polícia Federal, Exército, IMBEL):</strong> pagam acima da referência nas compras <em>e</em> têm baixa liquidação no ano.</li>
+              <li><strong>Foco no Orçamento (ex.: EMBRAPA):</strong> compram bem na ponta (0,43% de desvio), só precisam melhorar o cronograma de execução.</li>
+              <li><strong>Exemplos/Referência (ex.: Marinha, FIOCRUZ):</strong> alta execução (&gt; 88%) e preços competitivos.</li>
+            </ul>
+          </div>
+          <div class="gloss" style="margin-top:0;">
+            <strong class="g-title">O que significa na prática?</strong>
+            Em vez de aplicar "cortes lineares iguais para todos", o gestor público passa a ter um <strong>diagnóstico cirúrgico por órgão</strong>.
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <img class="chart" src="../visuals/fig4_matriz_ecosop_micro_macro.png" alt="Matriz Micro x Macro ECO-SOF" />
+        </div>
+      </div>
     </div>
     <div class="sources">
-      <span>Dados: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/cruzamento_micro_macro_ecosop.csv" target="_blank">cruzamento_micro_macro_ecosop.csv</a></span>
+      <span>Base aberta do cruzamento: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/cruzamento_micro_macro_ecosop.csv" target="_blank">cruzamento_micro_macro_ecosop.csv</a></span>
       <span>Slide 5/8 · Tempo alvo: 0:45</span>
     </div>
   </section>
 
-  <!-- SLIDE 6 -->
+  <!-- SLIDE 6: AS 3 INTERVENÇÕES SIMPLES -->
   <section class="slide">
     <div>
-      <span class="tag">5 · Intervenções Simples & Economias (3:05 – 3:55)</span>
+      <span class="tag">5 · Intervenções Simples &amp; Economias (3:05 – 3:55)</span>
       <h2>3 Intervenções Objetivas — Zero Prejuízo aos Programas de Governo</h2>
-      <img class="chart" src="../visuals/fig5_sintese_intervencoes_economia.png" alt="Síntese de Intervenções" style="max-height:310px;" />
-      <div class="grid-3" style="margin-top:10px;">
+      <div class="grid-3" style="margin-top:8px;">
         <div class="box">
-          <h3>1. Trava Q3 & Atas (Lei 14.133)</h3>
-          <p><strong>R$ 4,03 mi (3,98%)</strong> a <strong>R$ 6,51 mi (6,43%)</strong> na cesta. Escalonamento prudencial Elem. 30: <strong>R$ 2,88–5,76 mi/ano</strong>. <em>100% vol. mantido.</em></p>
+          <h3>1. Teto de Preço (Q3) &amp; Adesão a Atas</h3>
+          <p>Se o preço passar dos 25% mais caros (Q3), o órgão adere a uma <strong>Ata compartilhada (SISRP)</strong> ou justifica tecnicamente.</p>
+          <p><strong>Economia: R$ 4,03 mi (3,98%)</strong> a <strong>R$ 6,51 mi (6,43%)</strong> na cesta. <em>100% do volume físico mantido.</em></p>
         </div>
         <div class="box amber">
-          <h3>2. Consolidação Semestral</h3>
-          <p>Agrupar microcompras por UF/Órgão captura <strong>R$ 490,85 mil (0,48%)</strong> adicionais de escala e reduz custos processuais.</p>
+          <h3>2. Juntar Compras Pequenas por Estado</h3>
+          <p>Agrupar microcompras em duas janelas semestrais por UF reduz o preço unitário e evita fazer vários pregões repetidos.</p>
+          <p><strong>Ganho adicional: R$ 490,85 mil (0,48%)</strong> de economia direta de escala na cesta.</p>
         </div>
         <div class="box green">
-          <h3>3. Saldo Ocioso SIOP</h3>
-          <p><strong>14 UOs</strong> recorrentes (≥ R$ 1 mi não empenhado em ≥ 2 anos) → <strong>R$ 66,86 mi (0,53%)</strong> realocáveis. <em>Preserva 100% do empenhado e RP.</em></p>
+          <h3>3. Remanejar Crédito Nunca Empenhado</h3>
+          <p>Nas <strong>14 UOs</strong> que deixam ≥ R$ 1 mi sem empenho de forma recorrente, remanejar 90% dessa verba antes que caduque no fim do ano.</p>
+          <p><strong>Espaço fiscal: R$ 66,86 mi (0,53%)</strong> realocáveis. <em>100% do empenhado e contratos preservados.</em></p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px; align-items:center;">
+        <div class="gloss" style="margin-top:0;">
+          <strong class="g-title">Entendendo os termos da Lei de Licitações (Lei nº 14.133/2021):</strong>
+          <ul class="clean">
+            <li><strong>SISPP (Compra Avulsa):</strong> um órgão licita sozinho só para si — paga mais caro (9,73% de sobrepreço).</li>
+            <li><strong>SISRP (Ata de Registro de Preços):</strong> vários órgãos compram juntos pelo menor preço negociado (apenas 2,90% de desvio).</li>
+            <li><strong>Escalonamento no Material de Consumo (Ação 2000):</strong> aplicando 3,98% a 25%–50% dos R$ 289,5 mi liquidados no Elem. 30, estima-se <strong>R$ 2,88 mi a R$ 5,76 mi/ano</strong>.</li>
+          </ul>
+        </div>
+        <div class="chart-wrap">
+          <img class="chart" src="../visuals/fig5_sintese_intervencoes_economia.png" alt="Síntese de Intervenções" style="max-height:275px;" />
         </div>
       </div>
     </div>
@@ -178,55 +347,72 @@
     </div>
   </section>
 
-  <!-- SLIDE 7 -->
+  <!-- SLIDE 7: REPLICABILIDADE E EXPANSÃO -->
   <section class="slide">
     <div>
-      <span class="tag">6 · Replicabilidade &amp; Expansão para Outros Gastos (3:55 – 4:30)</span>
-      <h2>Modelo Replicável: De R$ 29–73,7 mi/ano (Ação 2000) a R$ 471,5 mi–1,06 bi/ano (GND 3 União)</h2>
-      <img class="chart" src="../visuals/fig6_expansao_replicabilidade.png" alt="Replicabilidade ECO-SOF para outros gastos" style="max-height:385px;" />
-      <p class="lead" style="font-size:1.04rem; margin-top:8px;">
-        Usando dados reais do <strong>SIOP 2025</strong> (Elementos <code>39</code> Serviços PJ, <code>37</code> Locação M.O., <code>40</code> TIC, <code>33</code> Passagens e <code>30</code> Consumo) e módulos <code>CATMAT</code>/<code>CATSER</code> do Compras.gov.br (ou PNCP para estados/municípios), preservando 100% das entregas e pisos CCT.
-      </p>
-    </div>
-    <div class="sources">
-      <span>Base aberta: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/simulacao_expansao_replicabilidade.csv" target="_blank">simulacao_expansao_replicabilidade.csv</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md" target="_blank">Relatório Seção 7</a></span>
-      <span>Slide 7/8 · Tempo alvo: 0:35</span>
-    </div>
-  </section>
-
-  <!-- SLIDE 8 -->
-  <section class="slide cover">
-    <div>
-      <span class="tag">7 · Todos os Entregáveis Públicos no GitHub &amp; Adoção em 90 Dias (4:30 – 5:00)</span>
-      <h1>Tudo Aberto, Auditado e Acessível Publicamente no GitHub</h1>
-      <div class="grid-2" style="margin-top:14px;">
-        <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#5EEAD4; color:#fff;">
-          <h3 style="color:#99F6E4;">Produtos Entregáveis (Links Públicos GitHub)</h3>
-          <ul class="clean" style="color:#E2E8F0; font-size:0.98rem;">
-            <li><strong>Repositório:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">github.com/welles-abreu/eco-sof-premio-sof</a></li>
-            <li><strong>Programa &amp; Agentes:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py" target="_blank">src/main.py</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md" target="_blank">agentes.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py" target="_blank">Testes</a></li>
-            <li><strong>Documentação:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md" target="_blank">Proposta SOF</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md" target="_blank">Relatório Completo</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md" target="_blank">Glossário</a></li>
-            <li><strong>LGPD &amp; Auditoria:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md" target="_blank">Relatório LGPD</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md" target="_blank">Parecer Revisor (8/8 OK)</a></li>
-            <li><strong>Bases Abertas (0 PII):</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed" target="_blank">data/processed/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs" target="_blank">data/outputs/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx" target="_blank">Excel (9 abas)</a></li>
-            <li><strong>Dashboard &amp; Infográfico:</strong> <a href="https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html" target="_blank">Dashboard Interativo (Pages)</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png" target="_blank">Infográfico</a> · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" target="_blank">Slides Pages</a></li>
-          </ul>
+      <span class="tag">6 · Modelo Replicável para Outros Gastos (3:55 – 4:30)</span>
+      <h2>Do Piloto à Escala Nacional: De R$ 29–73,7 mi/ano (Ação 2000) a R$ 471,5 mi–1,06 bi/ano (União)</h2>
+      <div class="grid-2" style="margin-top:8px;">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="box green">
+            <h3>Como o mesmo código funciona para outros gastos?</h3>
+            <p>Usando dados reais do <strong>SIOP 2025</strong>, simulamos a replicação do ECO-SOF para os 5 maiores tipos de despesa contratáveis de custeio (<strong>GND 3</strong>):</p>
+            <ul class="clean">
+              <li><strong>Onda 1 (Ação 2000 — R$ 8,84 bi):</strong> Serviços PJ (<code>39</code>), TIC (<code>40</code>), Mão de Obra (<code>37</code>), Passagens (<code>33</code>) e Consumo (<code>30</code>) → <strong>R$ 28,99 a R$ 73,69 mi/ano</strong>.</li>
+              <li><strong>Onda 2 (Todas as Ações GND 3 — R$ 84,43 bi):</strong> replicando o modelo para o custeio federal → <strong>R$ 471,51 mi a R$ 1,06 bi/ano</strong>.</li>
+            </ul>
+          </div>
+          <div class="gloss" style="margin-top:0;">
+            <strong class="g-title">Glossário de replicabilidade (sempre protegendo entregas):</strong>
+            <strong>CATSER:</strong> catálogo oficial de serviços (irmão do CATMAT). &nbsp;|&nbsp;
+            <strong>Pisos CCT (Mão de Obra):</strong> salários definidos por convenção coletiva são 100% preservados; a eficiência atua apenas sobre taxas administrativas acima de Q3. &nbsp;|&nbsp;
+            <strong>PNCP:</strong> Portal Nacional que permite replicar o projeto para <strong>Estados e Municípios</strong>.
+          </div>
         </div>
-        <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#34D399; color:#fff;">
-          <h3 style="color:#A7F3D0;">Implantação na SOF/MPO em 90 Dias (R$ 0 Licença)</h3>
-          <ul class="clean" style="color:#E2E8F0; font-size:1.0rem;">
-            <li><strong>Dias 1–30:</strong> Expandir para Top 100 itens CATMAT + CATSER (Serviços PJ/TIC) junto à Central de Compras/MGI.</li>
-            <li><strong>Dias 31–60:</strong> Acoplar o radar de crédito nunca empenhado às janelas bimestrais (RARDP) e PLOA.</li>
-            <li><strong>Dias 61–90:</strong> Piloto conjunto SOF + MGI nos <strong>9 órgãos prioritários</strong> da Matriz ECO-SOF.</li>
-          </ul>
-          <p style="color:#A7F3D0; margin-top:12px; font-weight:700;">Fontes Oficiais:</p>
-          <p style="font-size:0.94rem; color:#E2E8F0;">
-            <a href="https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos" target="_blank">SIOP/SOF</a> · <a href="https://dadosabertos.compras.gov.br/swagger-ui/index.html" target="_blank">Compras.gov.br</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank">Lei 14.133/21</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank">LGPD</a>
-          </p>
+        <div class="chart-wrap">
+          <img class="chart" src="../visuals/fig6_expansao_replicabilidade.png" alt="Replicabilidade ECO-SOF para outros gastos" />
         </div>
       </div>
     </div>
     <div class="sources">
-      <span>Repositório Público: <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">https://github.com/welles-abreu/eco-sof-premio-sof</a></span>
+      <span>Simulação aberta: <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/simulacao_expansao_replicabilidade.csv" target="_blank">simulacao_expansao_replicabilidade.csv</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md" target="_blank">Relatório Seção 7</a></span>
+      <span>Slide 7/8 · Tempo alvo: 0:35</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TODOS OS ENTREGÁVEIS PÚBLICOS + ADOÇÃO 90 DIAS -->
+  <section class="slide cover">
+    <div>
+      <span class="tag">7 · Acesso Público Completo &amp; Adoção em 90 Dias (4:30 – 5:00)</span>
+      <h1>Todos os Produtos Entregáveis Públicos no GitHub</h1>
+      <div class="grid-2-eq" style="margin-top:12px;">
+        <div class="box" style="background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.28); border-left-color:#5EEAD4; color:#fff;">
+          <h3 style="color:#99F6E4;">Links Diretos dos Entregáveis (com botão de retorno)</h3>
+          <ul class="clean" style="color:#E2E8F0;">
+            <li><strong>Repositório GitHub:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">welles-abreu/eco-sof-premio-sof</a></li>
+            <li><strong>Programa &amp; Agentes:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py" target="_blank">src/main.py</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md" target="_blank">agentes.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py" target="_blank">Testes</a></li>
+            <li><strong>Proposta, Relatório &amp; Glossário:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md" target="_blank">Proposta SOF</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md" target="_blank">Relatório Completo</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md" target="_blank">Glossário</a></li>
+            <li><strong>LGPD &amp; Parecer Revisor:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md" target="_blank">Relatório LGPD</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md" target="_blank">Parecer Revisor (8/8 OK)</a></li>
+            <li><strong>Bases Abertas (0 PII):</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed" target="_blank">data/processed/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs" target="_blank">data/outputs/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx" target="_blank">Excel (9 abas)</a></li>
+            <li><strong>Visualizações Web:</strong> <a href="https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html" target="_blank">Dashboard Interativo</a> · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/visuals/infografico_processo_ecosop.png" target="_blank">Infográfico</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/APRESENTACAO_5_MINUTOS.md" target="_blank">Roteiro Texto</a></li>
+          </ul>
+        </div>
+        <div class="box" style="background:rgba(255,255,255,0.11); border-color:rgba(255,255,255,0.28); border-left-color:#34D399; color:#fff;">
+          <h3 style="color:#A7F3D0;">Plano de Adoção na SOF/MPO em 90 Dias (R$ 0 Licença)</h3>
+          <ul class="clean" style="color:#E2E8F0;">
+            <li><strong>Dias 1–30:</strong> Expandir dos 9 itens piloto para os <strong>Top 100 itens CATMAT + CATSER</strong> junto à Central de Compras/MGI.</li>
+            <li><strong>Dias 31–60:</strong> Acoplar o radar de crédito nunca empenhado às avaliações bimestrais (RARDP) e ao ciclo da PLOA.</li>
+            <li><strong>Dias 61–90:</strong> Piloto conjunto SOF + MGI nos <strong>9 órgãos prioritários</strong> da Matriz ECO-SOF.</li>
+          </ul>
+          <div class="gloss" style="margin-top:12px;">
+            <strong class="g-title">Fontes Oficiais Citadas:</strong>
+            <a href="https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos" target="_blank">SIOP/SOF</a> · <a href="https://dadosabertos.compras.gov.br/swagger-ui/index.html" target="_blank">Compras.gov.br</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank">Lei 14.133/21</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank">LGPD</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm" target="_blank">LAI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sources">
+      <span>Apresentação Publicada: <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" target="_blank">welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html</a></span>
       <span>Slide 8/8 · Tempo alvo: 0:30 (Total: 5:00)</span>
     </div>
   </section>
@@ -237,7 +423,7 @@
   <div>
     <button onclick="prevSlide()">← Anterior</button>
     <button onclick="nextSlide()">Próximo →</button>
-    <span id="counter" style="margin-left:8px;">Slide 1 / 8</span>
+    <span id="counter" style="margin-left:10px; font-weight:700;">Slide 1 / 8</span>
   </div>
   <div style="display:flex; align-items:center; gap:10px;">
     <button onclick="toggleTimer()">▶ Iniciar / Pausar 5:00</button>
@@ -275,6 +461,12 @@
     if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
     if (e.key === 'ArrowLeft') prevSlide();
   });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('slide')) {
+    const s = parseInt(params.get('slide'), 10);
+    if (!isNaN(s) && s >= 1 && s <= slides.length) showSlide(s - 1);
+  }
 </script>
 </body>
 </html>
