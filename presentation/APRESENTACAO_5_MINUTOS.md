@@ -2,7 +2,7 @@
 
 **Projeto:** **ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo**  
 **Tempo Total:** **5 minutos (300 segundos)** · **8 Slides**  
-**Versão Interativa com Cronômetro e Gráficos:** [slides_5min.html (GitHub)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html) · [Abrir Deck no Navegador (HTMLPreview)](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html)  
+**Versão Interativa com Cronômetro e Gráficos:** [`presentation/slides_5min.html`](slides_5min.html)  
 **Repositório GitHub (Código, Dados, Dashboard e Relatórios):** [https://github.com/welles-abreu/eco-sof-premio-sof](https://github.com/welles-abreu/eco-sof-premio-sof)
 
 ---
@@ -78,28 +78,23 @@
 
 ---
 
-## Slide 7 — Entrega Aberta, Auditoria e Catálogo Completo de Links Públicos (3:55 – 4:35 · 40s)
-**Mensagem-chave:** *Não é um conceito em papel — é um software aberto pronto, testado, auditado e 100% acessível no GitHub.*
-- **Programa & Multiagentes:**
-  - [Orquestrador `src/main.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py) · [Pasta dos 6 Agentes (`src/agents/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/src/agents) · [Testes (`tests/test_ecosop.py`)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py)
-  - [`AGENTS.md` (Especificação Técnica)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md) · [`agentes.md` (Versão em Português)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md)
-- **Bases de Dados Abertas (0 PII) & Metadados SHA-256:**
-  - [Bases Saneadas (`data/processed/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed) · [Bases Analíticas (`data/outputs/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs)
-  - [Excel Consolidado (8 abas)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx) · [Sumário JSON](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/sumario_executivo_ecosop.json) · [Metadados & Auditoria (`data/metadata/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/metadata)
-- **Visualizações, Infográfico & Dashboard Interativo:**
-  - [Dashboard HTML5 (`dashboard/index.html`)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html) · [Abrir Dashboard no Navegador (HTMLPreview)](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html)
-  - [Infográfico PNG](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png) · [Infográfico SVG](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.svg) · [Galeria dos 5 Gráficos (`visuals/`)](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/visuals)
-- **Documentação Completa & Controle Independente:**
-  - [Proposta Prêmio SOF](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md) · [Relatório Técnico Completo](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md) · [Glossário de Dados](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md)
-  - [Relatório LGPD & Segurança](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md) · [Parecer do Agente Revisor (8/8 APROVADO)](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md)
-- **Fala sugerida (40s):** *"Tudo o que apresentei está 100% aberto e reproduzível no GitHub com custo zero de licença: scripts de coleta, bases saneadas em CSV e Excel, dashboard interativo, glossário completo, relatório técnico e o parecer do nosso Agente Revisor que reconciliou cada centavo e verificou zero vazamento de dados pessoais."*
+## Slide 7 — Modelo Replicável & Expansão para Outros Tipos de Gastos (3:55 – 4:30 · 35s)
+**Visual:** Gráfico 6 ([`fig6_expansao_replicabilidade.png`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/fig6_expansao_replicabilidade.png))
+- **O ECO-SOF como padrão metodológico nacional** (União via CATMAT/CATSER + SIOP; Estados e Municípios via PNCP):
+  - **Onda 1 — Ação 2000 (5 Elementos Contratáveis = R$ 8,84 bi liquidados em 2025):** Serviços PJ (`39`), TIC (`40`), Locação de Mão de Obra (`37`), Material de Consumo (`30`) e Passagens (`33`) → **R$ 28,99 mi a R$ 73,69 mi/ano**.
+  - **Onda 2 — Universo Federal GND 3 (Outras Ações = R$ 84,43 bi em 2025):** replicando os mesmos filtros prudentes (preservando entregas e pisos CCT) → **R$ 471,51 mi a R$ 1,06 bi/ano**.
+- **Base de simulação aberta:** [`simulacao_expansao_replicabilidade.csv`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/simulacao_expansao_replicabilidade.csv)
+- **Fala sugerida (35s):** *"Mais que um estudo de 9 insumos, o ECO-SOF é um modelo replicável. Aplicando exatamente a mesma lógica aos cinco maiores elementos contratáveis do custeio federal no SIOP 2025 — Serviços PJ, TIC, Passagens, Consumo e Mão de Obra — estimamos R$ 29 a R$ 73,7 milhões/ano só na Ação 2000, e de R$ 471 milhões a R$ 1,06 bilhão/ano replicando para todo o GND 3 sem cortar uma entrega ou piso salarial."*
 
 ---
 
-## Slide 8 — Implantação em 90 Dias na SOF/MPO & Encerramento (4:35 – 5:00 · 25s)
-**Roteiro Objetivo de Adoção:**
-- **Dias 1–30:** Expandir de 9 para os Top 100 itens CATMAT do Elemento 30 junto à Central de Compras/MGI.
-- **Dias 31–60:** Integrar o radar de crédito nunca empenhado recorrente ao ciclo da PLOA e aos relatórios bimestrais (RARDP).
-- **Dias 61–90:** Piloto conjunto SOF + SEGES nos 9 órgãos prioritários da Matriz ECO-SOF.
-- **Links Finais:** [GitHub ECO-SOF](https://github.com/welles-abreu/eco-sof-premio-sof) · [SIOP Dados Abertos](https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos) · [Compras.gov.br](https://dadosabertos.compras.gov.br/swagger-ui/index.html) · [ENAP / Prêmio SOF](https://www.enap.gov.br)
-- **Fala sugerida (25s):** *"Em 90 dias e a custo zero de licenciamento, a SOF e o MGI podem expandir o ECO-SOF para os 100 maiores itens de consumo e acoplar o radar de crédito ocioso ao ciclo bimestral da SOF — transformando dados abertos em melhor qualidade do gasto, mais espaço fiscal e zero corte nas políticas que chegam ao cidadão. Muito obrigado!"*
+## Slide 8 — Todos os Entregáveis Públicos no GitHub & Implantação em 90 Dias (4:30 – 5:00 · 30s)
+**Acesso Público Completo — Todos os Produtos Disponíveis no GitHub (`welles-abreu/eco-sof-premio-sof`):**
+- **Repositório Principal:** https://github.com/welles-abreu/eco-sof-premio-sof
+- **Programa & Agentes:** [`src/main.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py) · [`AGENTS.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md) · [`agentes.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md) · [`tests/test_ecosop.py`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py)
+- **Proposta, Relatório & Glossário:** [`PROPOSTA_PREMIO_SOF.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md) · [`RELATORIO_COMPLETO.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md) · [`GLOSSARIO_DE_DADOS.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md)
+- **Segurança/LGPD & Parecer Revisor:** [`RELATORIO_LGPD_SEGURANCA.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md) · [`PARECER_AGENTE_REVISOR.md`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md)
+- **Bases Abertas (0 PII):** [`data/processed/`](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed) · [`data/outputs/`](https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs) · [`eco_sof_bases_consolidadas.xlsx`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx)
+- **Dashboard, Infográfico & Slides:** [`dashboard/index.html`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html) ([preview web](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html)) · [`infografico_processo_ecosop.png`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png) · [`slides_5min.html`](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html) ([preview web](https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html))
+- **Roteiro 90 dias (custo zero de licença):** Dias 1–30 (Top 100 CATMAT + CATSER) → Dias 31–60 (Radar de crédito ocioso na RARDP/PLOA) → Dias 61–90 (Piloto SOF + MGI nos 9 órgãos prioritários).
+- **Fala sugerida (30s):** *"Todos os produtos — código multiagentes, bases saneadas com zero dados pessoais, dashboard interativo, infográfico, glossário, relatório e parecer do Agente Revisor — estão públicos e clicáveis no GitHub. Em 90 dias e a custo zero de licença, a SOF pode transformar o ECO-SOF em padrão permanente de eficiência do gasto público. Muito obrigado!"*

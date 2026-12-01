@@ -48,8 +48,8 @@ Em vez de um script monolítico ou de uma IA "caixa-preta", o ECO-SOF opera como
   2. **Segregação cadastral:** registros fora de `[0,33×; 3,0×]` da mediana do estrato ou em estratos com `n < 8` são separados e excluídos da economia estimada.
   3. **Detecção híbrida explicável:** IQR (Q1/Mediana/Q3), Modified Z-Score (MAD) e **Isolation Forest** (`scikit-learn`, `random_state=42`).
   4. **Segregação `SISPP` vs. `SISRP`** para comprovar empiricamente o efeito do Registro de Preços.
-  5. **Remanejamento de Crédito Nunca Empenhado (SIOP 2023–2025):** distingue Restos a Pagar (`Empenhado - Liquidado`) de crédito ocioso (`Dotação - Empenhado`), propondo remanejamento de 90% do saldo ocioso em UOs recorrentes com `teto_recalibrado_seguro_brl >= emp_2025`.
-  6. **Cruzamento Micro × Macro** via chave oficial `codigoOrgao == codigo_uo` (filtrado para órgãos com `n >= 5` compras homogêneas).
+  5. **Recalibração Trienal SIOP (2023–2025)** com teto seguro `min(Dotação_2025, Máximo_Liquidado_Triênio × 1,10)`.
+  6. **Cruzamento Micro × Macro** via chave oficial `codigoOrgao == codigo_uo`.
 - **Saídas:** 12 arquivos CSV, 1 pasta Excel multi-abas e `data/outputs/sumario_executivo_ecosop.json`.
 
 ### Agente 5 — Designer de Visualização & Comunicação Executiva (`src/agents/agente_visualizacao.py`)

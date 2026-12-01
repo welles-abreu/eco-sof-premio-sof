@@ -19,6 +19,7 @@ Solução aberta, simples, inédita e 100% auditável voltada ao **Prêmio SOF (
 | **Micro — Escala** | Microcompras pagam prêmios de fragmentação de 8% a 58% frente a lotes consolidados no mesmo estrato/ano. | **Consolidação Semestral por UF/Órgão** (100% da demanda atendida). | **R$ 490,85 mil (0,48%)** adicionais na cesta + redução de custo processual. |
 | **Macro — Alocação (SIOP)** | Na Ação 2000 / GND 3 (2025), dotação de **R$ 12,55 bi** e empenho de **98,93%** (**R$ 134,37 mi** nunca empenhados que caducaram; R$ 2,85 bi em Restos a Pagar de contratos em curso). **14 UOs** tiveram saldo ocioso ≥ R$ 1 mi em ≥ 2 dos 3 anos fechados (2023–2025). | **Remanejamento Tempestivo de Crédito Ocioso**, liberando 90% do saldo nunca empenhado e preservando **100% do empenhado e dos Restos a Pagar**. | **R$ 66,86 milhões (0,53%)** em crédito realocável antes do fim do exercício sem cortar execução real. |
 | **Segurança & LGPD** | Auditoria pré-saneamento flagrou **204 MEIs (com nome civil de PF)** e **1 CPF** nos 1.800 registros brutos oficiais. | Minimização por *allowlist* (Art. 6º, III LGPD) + `.gitignore` + scanner *fail-closed* + SHA-256. | **0 PII publicado** (conformidade plena LAI + LGPD). |
+| **Replicabilidade (Outros Gastos)** | Mesmo modelo aplicado aos 5 elementos contratáveis do GND 3 (SIOP 2025): `30`, `33`, `37`, `39` e `40`. | **Onda 1 (Ação 2000 = R$ 8,84 bi)** e **Onda 2 (Universo GND 3 = R$ 84,43 bi)** com parâmetros prudentes. | **R$ 28,99–73,69 mi/ano** (Ação 2000) · **R$ 471,51 mi–R$ 1,06 bi/ano** (GND 3 União). |
 
 ---
 

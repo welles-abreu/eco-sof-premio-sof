@@ -440,6 +440,102 @@ def gerar_fig5_sintese_intervencoes(vis_dir: Path, sumario: Dict[str, Any]) -> P
     return path
 
 
+def gerar_fig6_expansao_replicabilidade(out_dir: Path, vis_dir: Path, sumario: Dict[str, Any]) -> Path:
+    df_exp = pd.read_csv(out_dir / "simulacao_expansao_replicabilidade.csv", dtype={"codigo_elemento": str})
+    exp = sumario["expansao_replicabilidade"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4), gridspec_kw={"width_ratios": [1.2, 1.0]})
+
+    # Painel A: Onda 1 (Ação 2000 — 5 Elementos)
+    a2000 = df_exp[df_exp["escopo"] == "ACAO_2000_GND3"].sort_values("economia_potencial_moderada_brl", ascending=True)
+    y1 = np.arange(len(a2000))
+    h = 0.36
+    ax1.barh(y1 - h / 2, a2000["economia_potencial_conservadora_brl"] / 1e6, height=h, color=COR_TEAL, label="Cenário Conservador (Cobertura 15%–25%)")
+    ax1.barh(y1 + h / 2, a2000["economia_potencial_moderada_brl"] / 1e6, height=h, color=COR_AZUL_MED, alpha=0.85, label="Cenário Moderado (Cobertura 25%–50%)")
+
+    for i, (_, r) in enumerate(a2000.iterrows()):
+        ax1.text(r["economia_potencial_conservadora_brl"] / 1e6 + 0.5, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.2f} mi", va="center", fontsize=8.0, fontweight="bold", color=COR_TEAL, parse_math=False)
+        ax1.text(r["economia_potencial_moderada_brl"] / 1e6 + 0.5, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.2f} mi", va="center", fontsize=8.0, color=COR_AZUL_ESC, parse_math=False)
+
+    nomes_curtos = {
+        "39": "El. 39 — Serviços PJ\n(Liq. R$ 3,32 bi)",
+        "40": "El. 40 — Serviços TIC\n(Liq. R$ 1,58 bi)",
+        "37": "El. 37 — Locação Mão Obra\n(Liq. R$ 3,24 bi)",
+        "30": "El. 30 — Material Consumo*\n(Liq. R$ 289,5 mi)",
+        "33": "El. 33 — Passagens/Locom.\n(Liq. R$ 412,2 mi)",
+    }
+    ax1.set_yticks(y1)
+    ax1.set_yticklabels([nomes_curtos.get(str(c).zfill(2), c) for c in a2000["codigo_elemento"]], fontsize=8.4)
+    ax1.set_xlabel("Economia Anual Potencial na Ação 2000 (R$ Milhões)", fontsize=9.2)
+    ax1.set_xlim(0, max(a2000["economia_potencial_moderada_brl"].max() / 1e6 * 1.28, 42))
+    ax1.set_title(
+        f"A. Onda 1 — Ação 2000 (5 Elementos = R$ 8,84 bi)\nTotal: R$ {exp['onda1_acao2000_economia_conservadora_brl']/1e6:.1f} mi a R$ {exp['onda1_acao2000_economia_moderada_brl']/1e6:.1f} mi/ano",
+        fontsize=10.5,
+        fontweight="bold",
+        color=COR_AZUL_ESC,
+        pad=10,
+        parse_math=False,
+    )
+    ax1.grid(axis="x", alpha=0.7)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.legend(loc="lower right", frameon=True, fontsize=8.0)
+
+    # Painel B: Onda 2 (Universo Federal GND 3 = R$ 84,43 bi)
+    univ = df_exp[df_exp["escopo"] == "UNIVERSO_FEDERAL_GND3"].sort_values("economia_potencial_moderada_brl", ascending=True)
+    y2 = np.arange(len(univ))
+    ax2.barh(y2 - h / 2, univ["economia_potencial_conservadora_brl"] / 1e6, height=h, color=COR_VERDE, label="Conservador (R$ 471,5 mi/ano)")
+    ax2.barh(y2 + h / 2, univ["economia_potencial_moderada_brl"] / 1e6, height=h, color=COR_AZUL_ESC, alpha=0.85, label="Moderado (R$ 1,06 bi/ano)")
+
+    for i, (_, r) in enumerate(univ.iterrows()):
+        ax2.text(r["economia_potencial_conservadora_brl"] / 1e6 + 8, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.1f} mi", va="center", fontsize=8.0, fontweight="bold", color=COR_VERDE, parse_math=False)
+        ax2.text(r["economia_potencial_moderada_brl"] / 1e6 + 8, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.1f} mi", va="center", fontsize=8.0, color=COR_AZUL_ESC, parse_math=False)
+
+    nomes_univ = {
+        "30": "El. 30 — Mat. Consumo (R$ 28,34 bi)",
+        "39": "El. 39 — Serviços PJ (R$ 32,18 bi)",
+        "40": "El. 40 — Serv. TIC (R$ 7,65 bi)",
+        "37": "El. 37 — Locação M.O. (R$ 13,92 bi)",
+        "33": "El. 33 — Passagens (R$ 2,34 bi)",
+    }
+    ax2.set_yticks(y2)
+    ax2.set_yticklabels([nomes_univ.get(str(c).zfill(2), c) for c in univ["codigo_elemento"]], fontsize=8.4)
+    ax2.set_xlabel("Economia Anual Potencial no GND 3 Federal (R$ Milhões)", fontsize=9.2)
+    ax2.set_xlim(0, max(univ["economia_potencial_moderada_brl"].max() / 1e6 * 1.25, 650))
+    ax2.set_title(
+        f"B. Onda 2 — Replicação GND 3 Federal (R$ 84,43 bi)\nTotal: R$ {exp['onda2_universo_gnd3_economia_conservadora_brl']/1e6:.1f} mi a R$ {exp['onda2_universo_gnd3_economia_moderada_brl']/1e9:.2f} bi/ano",
+        fontsize=10.5,
+        fontweight="bold",
+        color=COR_AZUL_ESC,
+        pad=10,
+        parse_math=False,
+    )
+    ax2.grid(axis="x", alpha=0.7)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.legend(loc="lower right", frameon=True, fontsize=8.0)
+
+    fig.suptitle(
+        "Replicabilidade ECO-SOF: Expansão Paramétrica para Outros Tipos de Gastos (SIOP 2025 + CATMAT/CATSER)",
+        fontsize=12.0,
+        fontweight="bold",
+        color=COR_AZUL_ESC,
+        y=0.98,
+    )
+    fig.text(
+        0.01,
+        0.01,
+        "Fonte: SIOP Dados Abertos 2025. *El. 30 usa taxa empírica observada (3,98%); El. 33/39/40 usam 2,0%–3,0% (CATSER); El. 37 usa 1,0%–1,5% (preserva pisos CCT e 100% dos postos/entregas).",
+        fontsize=7.9,
+        color=COR_TEXTO_MUTED,
+    )
+    plt.tight_layout(rect=[0, 0.03, 1, 0.93])
+    path = vis_dir / "fig6_expansao_replicabilidade.png"
+    fig.savefig(path, dpi=300)
+    plt.close(fig)
+    return path
+
+
 def gerar_infografico(vis_dir: Path, sumario: Dict[str, Any], lgpd: Dict[str, Any]) -> List[Path]:
     """Gera infográfico vetorial (SVG) + alta resolução (PNG) de todo o processo multiagentes."""
     mk = sumario["micro_kpis"]
@@ -606,6 +702,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
     df_tri = pd.read_csv(out_dir / "siop_empocamento_trienal_por_uo.csv")
     df_uos_emp = df_tri[df_tri["elegivel_recalibracao"] & (df_tri["espaco_fiscal_recalibravel_brl"] > 0)].head(20)
     df_evol = pd.read_csv(out_dir / "siop_evolucao_acao2000_gnd3.csv")
+    df_exp = pd.read_csv(out_dir / "simulacao_expansao_replicabilidade.csv", dtype={"codigo_elemento": str})
 
     payload = {
         "sumario": sumario,
@@ -617,6 +714,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
             ["codigo_uo", "nome_uo", "dot_2025", "emp_2025", "saldo_nao_emp_2023", "saldo_nao_emp_2024", "saldo_nao_emp_2025", "anos_saldo_ocioso_ge_1mi", "teto_recalibrado_seguro_brl", "espaco_fiscal_recalibravel_brl"]
         ].to_dict(orient="records"),
         "evolucao_siop": df_evol.to_dict(orient="records"),
+        "expansao": df_exp.to_dict(orient="records"),
     }
     payload_json = json.dumps(payload, ensure_ascii=False)
 
@@ -697,6 +795,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
   <button onclick="openTab('micro', this)">Pilar Micro (Preços CATMAT)</button>
   <button onclick="openTab('macro', this)">Pilar Macro (SIOP Ação 2000)</button>
   <button onclick="openTab('cruzamento', this)">Matriz Micro × Macro</button>
+  <button onclick="openTab('expansao', this)">Replicabilidade &amp; Expansão</button>
   <button onclick="openTab('lgpd', this)">Segurança & LGPD</button>
   <button onclick="openTab('visuals', this)">Gráficos & Infográfico</button>
 </nav>
@@ -815,6 +914,22 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
     </div>
   </section>
 
+  <!-- TAB 4B: REPLICABILIDADE -->
+  <section id="expansao" class="tab-panel">
+    <div class="card">
+      <h2>Replicabilidade do Modelo ECO-SOF para Outros Tipos de Despesas (SIOP 2025)</h2>
+      <p class="desc">Simulação paramétrica conservadora sobre bases reais do SIOP 2025 para 5 elementos contratáveis (GND 3): Onda 1 (Ação 2000 = R$ 8,84 bi) e Onda 2 (Universo Federal GND 3 = R$ 84,43 bi), mantendo 100% das entregas físicas e pisos salariais.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Escopo</th><th>Elemento</th><th>Módulo Compras.gov.br</th><th class="num">Liquidado 2025</th><th class="num">Cob. / Taxa Cons.</th><th class="num">Econ. Conservadora</th><th class="num">Econ. Moderada</th></tr>
+          </thead>
+          <tbody id="tbl-expansao"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- TAB 5: LGPD -->
   <section id="lgpd" class="tab-panel">
     <div class="alert-ok" id="lgpd-banner"></div>
@@ -849,6 +964,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
         <img src="../visuals/fig3_top_uos_recalibracao.png" alt="Top 10 UOs Recalibração" />
         <img src="../visuals/fig4_matriz_ecosop_micro_macro.png" alt="Matriz Micro x Macro" />
         <img src="../visuals/fig5_sintese_intervencoes_economia.png" alt="Síntese de Intervenções" />
+        <img src="../visuals/fig6_expansao_replicabilidade.png" alt="Replicabilidade e Expansão" />
       </div>
     </div>
   </section>
@@ -977,6 +1093,18 @@ function init() {{
     </tr>
   `).join('');
 
+  document.getElementById('tbl-expansao').innerHTML = DATA.expansao.map(x => `
+    <tr>
+      <td><span class="pill ${{x.escopo === 'ACAO_2000_GND3' ? 'pill-amber' : 'pill-green'}}">${{x.escopo === 'ACAO_2000_GND3' ? 'Onda 1 (Ação 2000)' : 'Onda 2 (GND 3 União)'}}</span></td>
+      <td><strong>El. ${{x.codigo_elemento}}</strong> — ${{x.nome_elemento}}</td>
+      <td><code>${{x.modulo_compras_gov}}</code></td>
+      <td class="num">${{fmtCompact(x.liquidado_2025_brl)}}</td>
+      <td class="num">${{x.cobertura_conservadora_pct}}% × ${{x.taxa_economia_conservadora_pct}}%</td>
+      <td class="num"><strong>${{fmtCompact(x.economia_potencial_conservadora_brl)}}</strong></td>
+      <td class="num">${{fmtCompact(x.economia_potencial_moderada_brl)}}</td>
+    </tr>
+  `).join('');
+
   document.getElementById('lgpd-banner').innerHTML = `<strong>Parecer Oficial do Agente 3 (Guardião LGPD):</strong> ${{lg.parecer_lgpd}}`;
   document.getElementById('lgpd-achado').textContent = lg.diagnostico_pre_saneamento_compras_bruto.achado_relevante;
   document.getElementById('tbl-expurgados').innerHTML = Object.entries(lg.campos_expurgados).map(([k,v]) => `
@@ -1052,6 +1180,7 @@ def executar_agente_visualizacao(project_root: Path) -> Dict[str, Any]:
         gerar_fig3_top_uos_recalibracao(out_dir, vis_dir, sumario),
         gerar_fig4_matriz_ecosop(out_dir, vis_dir),
         gerar_fig5_sintese_intervencoes(vis_dir, sumario),
+        gerar_fig6_expansao_replicabilidade(out_dir, vis_dir, sumario),
         *gerar_infografico(vis_dir, sumario, lgpd),
         gerar_dashboard_html(project_root, sumario, lgpd),
     ]

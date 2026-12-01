@@ -16,8 +16,8 @@ Versão 2.0 (Rigor Anti-Superestimação):
 5. Três intervenções simples e objetivas com preservação integral das políticas públicas:
    - Intervenção 1 (Micro): Trava Interquartil / Adesão a Atas Centralizadas (Conservador & Moderado).
    - Intervenção 2 (Micro): Consolidação Semestral de Microcompras (Ganho de Escala).
-   - Intervenção 3 (Macro - SIOP): Remanejamento Tempestivo de Crédito Nunca Empenhado (2023–2025)
-     na Ação 2000 / GND 3, preservando 100% do valor empenhado e dos Restos a Pagar (+10% do saldo).
+   - Intervenção 3 (Macro - SIOP): Recalibração Preventiva de Empoçamento Crônico Trienal (2023–2025)
+     na Ação 2000 / GND 3, garantindo Máximo Liquidado do Triênio + 10% de margem de segurança.
 6. Cruzamento Micro (Compras.gov.br codigoOrgao) x Macro (SIOP codigo_uo).
 """
 
@@ -534,6 +534,68 @@ def cruzar_micro_macro(resumo_orgao: pd.DataFrame, tri_df: pd.DataFrame, df_elem
     return cruz.sort_values("indice_ecosop_prioridade", ascending=False).reset_index(drop=True)
 
 
+def simular_expansao_replicabilidade(proc_dir: Path, taxa_emp_elem30_pct: float) -> Dict[str, Any]:
+    """
+    Estima o potencial prudencial de replicabilidade do modelo ECO-SOF para outros
+    elementos de despesa contratáveis (GND 3) dentro da Ação 2000 (Onda 1) e para
+    o conjunto das demais ações do Orçamento Federal (Onda 2), usando dados reais
+    do SIOP 2025 e parâmetros conservadores diferenciados por natureza do gasto.
+    """
+    exp_path = proc_dir / "siop_2025_elementos_expansao_publico.csv"
+    df_exp = pd.read_csv(exp_path, dtype={"codigo_elemento": str})
+
+    # Parâmetros prudentes por elemento de despesa (nunca reduzem quantidade física nem pisos salariais)
+    params = {
+        "30": {"cob_cons": 0.25, "cob_mod": 0.50, "taxa_cons": taxa_emp_elem30_pct / 100.0, "taxa_mod": taxa_emp_elem30_pct / 100.0, "modulo_api": "CATMAT (1_consultarMaterial)", "regra": "Taxa empírica observada no ECO-SOF (3,98%)"},
+        "33": {"cob_cons": 0.20, "cob_mod": 0.35, "taxa_cons": 0.020, "taxa_mod": 0.030, "modulo_api": "CATSER / SCDP (3_consultarServico)", "regra": "Compra antecipada & teto interquartil de passagens"},
+        "37": {"cob_cons": 0.15, "cob_mod": 0.25, "taxa_cons": 0.010, "taxa_mod": 0.015, "modulo_api": "CATSER (3_consultarServico)", "regra": "BDI/taxa administrativa acima de Q3 (preserva 100% pisos CCT)"},
+        "39": {"cob_cons": 0.20, "cob_mod": 0.35, "taxa_cons": 0.020, "taxa_mod": 0.030, "modulo_api": "CATSER (3_consultarServico)", "regra": "Atas centralizadas & trava Q3 para serviços contínuos"},
+        "40": {"cob_cons": 0.20, "cob_mod": 0.35, "taxa_cons": 0.020, "taxa_mod": 0.030, "modulo_api": "CATSER / SGD-MGI (3_consultarServico)", "regra": "Licenciamento unificado & trava Q3 em serviços de TIC"},
+    }
+
+    linhas = []
+    for _, r in df_exp.iterrows():
+        cod = str(r["codigo_elemento"]).zfill(2)
+        p = params[cod]
+        liq = float(r["liquidado"])
+        econ_cons = round(liq * p["cob_cons"] * p["taxa_cons"], 2)
+        econ_mod = round(liq * p["cob_mod"] * p["taxa_mod"], 2)
+        linhas.append(
+            {
+                "escopo": r["escopo"],
+                "codigo_elemento": cod,
+                "nome_elemento": r["nome_elemento"],
+                "empenhado_2025_brl": round(float(r["empenhado"]), 2),
+                "liquidado_2025_brl": round(liq, 2),
+                "modulo_compras_gov": p["modulo_api"],
+                "criterio_prudencial": p["regra"],
+                "cobertura_conservadora_pct": round(p["cob_cons"] * 100.0, 1),
+                "taxa_economia_conservadora_pct": round(p["taxa_cons"] * 100.0, 2),
+                "economia_potencial_conservadora_brl": econ_cons,
+                "cobertura_moderada_pct": round(p["cob_mod"] * 100.0, 1),
+                "taxa_economia_moderada_pct": round(p["taxa_mod"] * 100.0, 2),
+                "economia_potencial_moderada_brl": econ_mod,
+            }
+        )
+
+    df_out = pd.DataFrame(linhas).sort_values(["escopo", "liquidado_2025_brl"], ascending=[True, False])
+    a2000 = df_out[df_out["escopo"] == "ACAO_2000_GND3"]
+    univ = df_out[df_out["escopo"] == "UNIVERSO_FEDERAL_GND3"]
+
+    return {
+        "df_expansao": df_out,
+        "resumo": {
+            "onda1_acao2000_5_elementos_liquidado_2025_brl": round(float(a2000["liquidado_2025_brl"].sum()), 2),
+            "onda1_acao2000_economia_conservadora_brl": round(float(a2000["economia_potencial_conservadora_brl"].sum()), 2),
+            "onda1_acao2000_economia_moderada_brl": round(float(a2000["economia_potencial_moderada_brl"].sum()), 2),
+            "onda2_universo_gnd3_5_elementos_liquidado_2025_brl": round(float(univ["liquidado_2025_brl"].sum()), 2),
+            "onda2_universo_gnd3_economia_conservadora_brl": round(float(univ["economia_potencial_conservadora_brl"].sum()), 2),
+            "onda2_universo_gnd3_economia_moderada_brl": round(float(univ["economia_potencial_moderada_brl"].sum()), 2),
+            "detalhamento": df_out.to_dict(orient="records"),
+        },
+    }
+
+
 def executar_agente_analise(project_root: Path) -> Dict[str, Any]:
     proc_dir = project_root / "data" / "processed"
     out_dir = project_root / "data" / "outputs"
@@ -569,6 +631,8 @@ def executar_agente_analise(project_root: Path) -> Dict[str, Any]:
         ),
     }
 
+    expansao = simular_expansao_replicabilidade(proc_dir, micro["kpis"]["economia_conservadora_q3_pct"])
+
     # Exportar bases analíticas abertas (CSV)
     micro["df_homog"].to_csv(out_dir / "compras_analisadas_anomalias.csv", index=False, encoding="utf-8")
     micro["df_div"].to_csv(out_dir / "compras_divergencia_cadastral_segregadas.csv", index=False, encoding="utf-8")
@@ -582,6 +646,7 @@ def executar_agente_analise(project_root: Path) -> Dict[str, Any]:
     macro["evol_e30"].to_csv(out_dir / "siop_evolucao_acao2000_elem30.csv", index=False, encoding="utf-8")
     macro["tri_df"].to_csv(out_dir / "siop_empocamento_trienal_por_uo.csv", index=False, encoding="utf-8")
     cruz.to_csv(out_dir / "cruzamento_micro_macro_ecosop.csv", index=False, encoding="utf-8")
+    expansao["df_expansao"].to_csv(out_dir / "simulacao_expansao_replicabilidade.csv", index=False, encoding="utf-8")
 
     # Exportar pacote consolidado em Excel
     with pd.ExcelWriter(out_dir / "eco_sof_bases_consolidadas.xlsx", engine="openpyxl") as writer:
@@ -593,6 +658,7 @@ def executar_agente_analise(project_root: Path) -> Dict[str, Any]:
         macro["evol_e30"].to_excel(writer, sheet_name="06_SIOP_Elem30_Consumo", index=False)
         macro["uos_elegiveis"].to_excel(writer, sheet_name="07_Empocamento_Cronico", index=False)
         cruz.to_excel(writer, sheet_name="08_Cruzamento_Micro_Macro", index=False)
+        expansao["df_expansao"].to_excel(writer, sheet_name="09_Expansao_Replicabilidade", index=False)
 
     sumario = {
         "agente": "agente_analise",
@@ -601,6 +667,7 @@ def executar_agente_analise(project_root: Path) -> Dict[str, Any]:
         "micro_kpis": micro["kpis"],
         "macro_kpis": macro["kpis"],
         "escalonamento_elem30": escalonamento_elem30,
+        "expansao_replicabilidade": expansao["resumo"],
         "resumo_forma": micro["resumo_forma"].to_dict(orient="records"),
         "cruzamento_kpis": {
             "orgaos_cruzados_micro_macro": int(len(cruz)),

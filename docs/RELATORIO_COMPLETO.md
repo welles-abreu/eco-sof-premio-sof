@@ -147,7 +147,29 @@ O cruzamento direto via chave `codigoOrgao` (Compras.gov.br) = `codigo_uo` (SIOP
 
 ---
 
-## 7. Limitações Metodológicas e Transparência Científica
+## 7. Replicabilidade do Modelo e Potencial de Expansão para Outros Tipos de Gastos
+
+Além de demonstrar economia imediata na cesta piloto do Elemento `30`, a arquitetura multiagentes do **ECO-SOF** funciona como um **modelo de referência replicável** para qualquer despesa contratável da Administração Pública: basta substituir o código de catálogo (`1_consultarMaterial` → `3_consultarServico` para CATSER, ou API do PNCP para estados e municípios) e apontar o recorte do SIOP.
+
+![Replicabilidade e Expansão ECO-SOF para Outros Gastos](../visuals/fig6_expansao_replicabilidade.png)
+
+A partir de consulta oficial direta ao **SIOP 2025** ([`siop_2025_elementos_expansao_publico.csv`](../data/processed/siop_2025_elementos_expansao_publico.csv)), avaliamos a expansão para os **5 grandes elementos contratáveis do GND 3** com parâmetros conservadores diferenciados por natureza de despesa (preservando integralmente quantidades físicas, níveis de serviço e pisos salariais/CCT):
+
+| Escopo / Elemento (SIOP 2025) | Liquidado 2025 | Módulo Compras.gov.br | Cob. / Taxa Conservadora | Economia Conservadora / Ano | Economia Moderada / Ano |
+| :--- | :---: | :--- | :---: | :---: | :---: |
+| **Onda 1 — Ação 2000 (Despesa-Meio): El. `39` Serviços PJ** | R$ 3,32 bi | `CATSER (3_consultarServico)` | 20% × 2,0% | **R$ 13,28 mi** | R$ 34,85 mi |
+| **Onda 1 — Ação 2000: El. `40` Serviços de TIC** | R$ 1,58 bi | `CATSER / SGD-MGI` | 20% × 2,0% | **R$ 6,32 mi** | R$ 16,59 mi |
+| **Onda 1 — Ação 2000: El. `37` Locação de Mão de Obra** | R$ 3,24 bi | `CATSER (BDI/taxa adm.)` | 15% × 1,0% | **R$ 4,87 mi** | R$ 12,17 mi |
+| **Onda 1 — Ação 2000: El. `30` Material de Consumo (piloto)** | R$ 289,49 mi | `CATMAT (1_consultarMaterial)` | 25% × 3,98% | **R$ 2,88 mi** | R$ 5,76 mi |
+| **Onda 1 — Ação 2000: El. `33` Passagens e Locomoção** | R$ 412,18 mi | `CATSER / SCDP` | 20% × 2,0% | **R$ 1,65 mi** | R$ 4,33 mi |
+| **Subtotal Onda 1 (Ação 2000 — 5 Elementos)** | **R$ 8,84 bi** | **CATMAT + CATSER** | — | **R$ 28,99 mi/ano** | **R$ 73,69 mi/ano** |
+| **Onda 2 — Universo Federal GND 3 (Outras Ações, 5 Elem.)** | **R$ 84,43 bi** | **CATMAT + CATSER** | **15%–25% × 1,0%–3,98%** | **R$ 471,51 mi/ano** | **R$ 1,06 bi/ano** |
+
+Esses resultados evidenciam que o **ECO-SOF** não é apenas uma análise isolada de insumos de escritório, mas um **padrão metodológico escalável** para políticas de *Spending Review* na União, Estados e Municípios (via PNCP).
+
+---
+
+## 8. Limitações Metodológicas e Transparência Científica
 
 1. **Amostra Micro vs. Universo Completo:** Foram coletadas até 200 compras mais recentes por item da cesta de 9 CATMATs (1.800 registros brutos, 1.422 homogêneos). Em implantação operacional na SOF/MGI, o mesmo script pode coletar os Top 100 itens CATMAT do Elemento 30.
 2. **Valor Registrado em `SISRP`:** Nas Atas de Registro de Preços (`SISRP`), a quantidade representa o teto registrado e não necessariamente o empenho integral imediato; por isso reportamos separadamente `SISPP` (R$ 1,56 mi / 9,73%) e `SISRP` (R$ 2,48 mi / 2,90%).
@@ -156,7 +178,7 @@ O cruzamento direto via chave `codigoOrgao` (Compras.gov.br) = `codigo_uo` (SIOP
 
 ---
 
-## 8. Fontes Oficiais e Referências com Links
+## 9. Fontes Oficiais e Referências com Links
 
 1. **SIOP — Sistema Integrado de Planejamento e Orçamento (Endpoint SPARQL Oficial — SOF/MPO):** [https://www1.siop.planejamento.gov.br/sparql/](https://www1.siop.planejamento.gov.br/sparql/)
 2. **Manuais de Dados Abertos do SIOP (SOF/MPO):** [https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos](https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos)

@@ -83,6 +83,6 @@ Este documento explica, em linguagem clara e precisa, todos os conceitos orçame
 - `resumo_economia_por_item_catmat.csv`, `resumo_economia_por_uf.csv`, `resumo_economia_por_orgao.csv`, `resumo_economia_por_forma_contratacao.csv`: Agregações prontas para BI e controle.
 - `siop_evolucao_acao2000_gnd3.csv` e `siop_evolucao_acao2000_elem30.csv`: Séries macro anuais (2023–2026).
 - `siop_empocamento_trienal_por_uo.csv`: Avaliação trienal (2023–2025) de todas as UOs da Ação 2000, com `elegivel_recalibracao`, `teto_recalibrado_seguro_brl` e `espaco_fiscal_recalibravel_brl`.
-- `cruzamento_micro_macro_ecosop.csv`: Integração dos 9 órgãos com atuação simultânea na cesta micro (`>= 5` compras homogêneas) e na Ação 2000 macro, ranqueados pelo `indice_ecosop_prioridade` (0–100).
+- `cruzamento_micro_macro_ecosop.csv`: Integração dos 9 órgãos com amostra robusta ($\ge 5$ compras homogêneas) e atuação simultânea na cesta micro e na Ação 2000 macro, ranqueadas pelo `indice_ecosop_prioridade` (0–100).
 - `eco_sof_bases_consolidadas.xlsx`: Pasta de trabalho Excel com 8 abas organizadas para gestores orçamentários.
 - `sumario_executivo_ecosop.json`: Fonte única de verdade (*single source of truth*) que alimenta gráficos, infográfico, dashboard e auditoria automática.

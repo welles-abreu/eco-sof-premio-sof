@@ -1,7 +1,7 @@
 # Parecer Independente de Integridade — Agente 6 (Auditor / Revisor)
 
 **Status Final:** **APROVADO** (`8/8` verificações aprovadas)  
-**Data/Hora UTC:** `2026-12-01T01:58:15Z`  
+**Data/Hora UTC:** `2026-12-01T02:29:29Z`  
 **Script Auditor:** [`src/agents/agente_revisor.py`](../src/agents/agente_revisor.py)
 
 ## Resumo das Verificações Executadas
@@ -12,10 +12,10 @@
 | 2 | `Reconciliacao_Economia_Q3` | **APROVADO** | df_homog=4,033,397.19 | itens=4,033,397.19 | json=4,033,397.19 |
 | 3 | `Reconciliacao_SIOP_2025` | **APROVADO** | Dotacao 2025 SIOP=12,552,290,272.00 | json=12,552,290,272.00 |
 | 4 | `Trava_Protecao_Politicas_Publicas` | **APROVADO** | UOs elegiveis=14, violacoes teto<empenhado=0, remanejavel=R$ 66,857,144.40 |
-| 5 | `Auditoria_Independente_Zero_PII` | **APROVADO** | Verificados 15 arquivos CSV publicos; falhas=0 |
+| 5 | `Auditoria_Independente_Zero_PII` | **APROVADO** | Verificados 17 arquivos CSV publicos; falhas=0 |
 | 6 | `Integridade_SHA256_Bases_Saneadas` | **APROVADO** | compras_publico_saneado_lgpd.csv: OK; siop_acao2000_gnd3_publico.csv: OK; siop_acao2000_elem30_publico.csv: OK |
 | 7 | `Protecao_Gitignore_Arquivo_Bruto` | **APROVADO** | Arquivo bruto com nomeFornecedor/MEI explicitamente bloqueado no .gitignore |
-| 8 | `Completude_Entregaveis_Obrigatorios` | **APROVADO** | Presentes 27/27 artefatos; faltantes=[] |
+| 8 | `Completude_Entregaveis_Obrigatorios` | **APROVADO** | Presentes 30/30 artefatos; faltantes=[] |
 
 ## Conclusão de Segunda Linha
 

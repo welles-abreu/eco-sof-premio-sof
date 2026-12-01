@@ -1,6 +1,6 @@
 {
   "agente": "agente_revisor",
-  "timestamp_utc": "2026-12-01T01:58:15Z",
+  "timestamp_utc": "2026-12-01T02:29:29Z",
   "parecer_final": "APROVADO",
   "checks_aprovados": 8,
   "total_checks": 8,
@@ -28,7 +28,7 @@
     {
       "verificacao": "Auditoria_Independente_Zero_PII",
       "aprovado": true,
-      "detalhe": "Verificados 15 arquivos CSV publicos; falhas=0"
+      "detalhe": "Verificados 17 arquivos CSV publicos; falhas=0"
     },
     {
       "verificacao": "Integridade_SHA256_Bases_Saneadas",
@@ -43,7 +43,7 @@
     {
       "verificacao": "Completude_Entregaveis_Obrigatorios",
       "aprovado": true,
-      "detalhe": "Presentes 27/27 artefatos; faltantes=[]"
+      "detalhe": "Presentes 30/30 artefatos; faltantes=[]"
     }
   ]
 }

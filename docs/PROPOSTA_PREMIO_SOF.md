@@ -40,7 +40,20 @@ Enquanto soluções premiadas anteriormente no Prêmio SOF focaram em chatbots e
 
 ---
 
-## 4. Viabilidade de Implantação na SOF/MPO (Baixo Custo e Rápida Entrega)
+## 4. Replicabilidade como Modelo Nacional e Potencial de Expansão (Outros Tipos de Gastos)
+
+Mais do que um estudo pontual de 9 itens de consumo, o **ECO-SOF** foi projetado como um **modelo replicável** para qualquer despesa pública padronizável via CATMAT/CATSER (Compras.gov.br ou PNCP) combinada com o SIOP. Utilizando os valores reais liquidados no **SIOP 2025** para os 5 maiores elementos contratáveis do **GND 3 (Custeio)** — mantendo **100% das quantidades físicas, dos serviços entregues e dos pisos salariais (CCT)** — estimamos duas ondas prudentes de expansão:
+
+| Onda de Expansão (Base SIOP 2025) | Escopo & Elementos Contratáveis | Base Liquidada 2025 | Economia Conservadora / Ano | Economia Moderada / Ano |
+| :--- | :--- | :---: | :---: | :---: |
+| **Onda 1 (90 dias — Ação 2000)** | 5 elementos da Ação 2000: Serviços PJ (`39`), Locação Mão de Obra (`37`), TIC (`40`), Passagens (`33`) e Material de Consumo (`30`). | **R$ 8,84 bilhões** | **R$ 28,99 milhões** | **R$ 73,69 milhões** |
+| **Onda 2 (6–12 meses — Universo GND 3 Federal)** | Replicação do mesmo algoritmo (CATMAT + CATSER + SIOP) para todas as demais ações orçamentárias do GND 3. | **R$ 84,43 bilhões** | **R$ 471,51 milhões** | **R$ 1,06 bilhão** |
+
+*Parâmetros prudentes adotados (disponíveis em [`simulacao_expansao_replicabilidade.csv`](../data/outputs/simulacao_expansao_replicabilidade.csv)):* El. `30` usa a taxa empírica observada no ECO-SOF (`3,98%`, cobertura `25%–50%`); El. `33`, `39` e `40` usam `2,0%–3,0%` (`CATSER`, cobertura `20%–35%`); e El. `37` (Mão de Obra) usa apenas `1,0%–1,5%` sobre `15%–25%` (atuando sobre BDI/taxa administrativa acima de Q3, sem afetar salários).
+
+---
+
+## 5. Viabilidade de Implantação na SOF/MPO (Baixo Custo e Rápida Entrega)
 
 - **Custo de licenciamento:** **R$ 0,00** (100% código aberto em Python/PowerShell/HTML5, sem dependência de licenças proprietárias ou APIs pagas de LLMs em produção).
 - **Integração institucional direta:** consome os próprios serviços oficiais já mantidos pelo MPO (**SIOP SPARQL**) e pelo MGI (**API Compras.gov.br**).
@@ -51,7 +64,7 @@ Enquanto soluções premiadas anteriormente no Prêmio SOF focaram em chatbots e
 
 ---
 
-## 5. Aderência aos Critérios de Avaliação do Prêmio SOF (ENAP/SOF)
+## 6. Aderência aos Critérios de Avaliação do Prêmio SOF (ENAP/SOF)
 
 1. **Relevância e Originalidade:** Endereça diretamente a agenda prioritária de *Spending Review* da SOF com o cruzamento inédito SIOP × Compras.gov.br.
 2. **Rigor Metodológico e Técnico:** Estratificação em 5 chaves, segregação de divergências cadastrais, estatística robusta (IQR/MAD) + IA explicável (`Isolation Forest`), testes automatizados e auditoria independente.
