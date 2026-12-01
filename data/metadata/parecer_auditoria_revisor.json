@@ -1,6 +1,6 @@
 {
   "agente": "agente_revisor",
-  "timestamp_utc": "2026-12-01T15:17:43Z",
+  "timestamp_utc": "2026-12-01T15:37:04Z",
   "parecer_final": "APROVADO",
   "checks_aprovados": 8,
   "total_checks": 8,
@@ -43,7 +43,7 @@
     {
       "verificacao": "Completude_Entregaveis_Obrigatorios",
       "aprovado": true,
-      "detalhe": "Presentes 30/30 artefatos; faltantes=[]"
+      "detalhe": "Presentes 32/32 artefatos; faltantes=[]"
     }
   ]
 }

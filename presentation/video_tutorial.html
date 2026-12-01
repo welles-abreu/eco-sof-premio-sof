@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECO-SOF — Vídeo Tutorial Explicativo (Prêmio SOF)</title>
+  <style>
+    :root { --navy: #0F294A; --teal: #0F766E; --blue: #1E5AA8; --bg: #0B192C; --card: #FFFFFF; --text: #0F172A; --muted: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--navy); color: #fff; padding: 18px 32px; border-bottom: 4px solid var(--teal); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    header h1 { margin: 0; font-size: 1.55rem; }
+    header p { margin: 4px 0 0; color: #CBD5E1; font-size: 1rem; }
+    .btn-back { background: var(--teal); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1px solid #5EEAD4; }
+    .btn-back:hover { background: #0D9488; }
+    main { max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 20px 40px; flex: 1; }
+    .player-card { background: var(--card); border-radius: 14px; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+    video { width: 100%; border-radius: 10px; background: #000; max-height: 620px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .links-row a { background: #EFF6FF; border: 1px solid #BFDBFE; color: var(--navy); padding: 9px 15px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.96rem; }
+    .links-row a:hover { background: #DBEAFE; }
+    .chapters { margin-top: 18px; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 10px; padding: 16px 20px; }
+    .chapters h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--navy); }
+    .chapters ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 1.02rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ECO-SOF — Vídeo Tutorial Explicativo (Narrado em Português)</h1>
+    <p>Guia didático passo a passo para acompanhar a apresentação e entender todos os conceitos do projeto.</p>
+  </div>
+  <a class="btn-back" href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html">← Voltar à Apresentação (10 min)</a>
+</header>
+
+<main>
+  <div class="player-card">
+    <video controls preload="metadata">
+      <source src="video_tutorial_ecosop.mp4" type="video/mp4" />
+      Seu navegador não suporta vídeo HTML5. <a href="video_tutorial_ecosop.mp4">Baixe o vídeo MP4 aqui</a>.
+    </video>
+    <div class="links-row">
+      <a href="video_tutorial_ecosop.mp4" download>⬇ Baixar Vídeo (.MP4)</a>
+      <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html">← Voltar à Apresentação (12 Slides)</a>
+      <a href="https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html" target="_blank">Abrir Dashboard Interativo</a>
+      <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">Repositório GitHub</a>
+    </div>
+    <div class="chapters">
+      <h2>Roteiro do Vídeo Tutorial</h2>
+      <ul>
+        <li><strong>1. O que é o ECO-SOF?</strong> Papel da SOF, foco na Ação 2000 e regra de 0% de corte em serviços ao cidadão.</li>
+        <li><strong>2. O Problema Duplo:</strong> Dispersão de preços no Compras.gov.br vs. crédito nunca empenhado no SIOP (distinção de Restos a Pagar).</li>
+        <li><strong>3. Arquitetura Multiagentes &amp; LGPD:</strong> Os 6 agentes especialistas e a remoção de 204 MEIs + 1 CPF via Allowlist.</li>
+        <li><strong>4. Comparação Justa &amp; IA Explicável:</strong> Estratificação em 5 chaves, Mediana, Q3 e Isolation Forest.</li>
+        <li><strong>5. Matriz Micro × Macro:</strong> Cruzamento inédito Compras × Orçamento para diagnóstico cirúrgico por órgão.</li>
+        <li><strong>6. As 3 Intervenções Simples &amp; Replicabilidade:</strong> Expansão para outros tipos de gasto (R$ 29–73,7 mi/ano na Ação 2000 e R$ 471,5 mi–1,06 bi/ano na União).</li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

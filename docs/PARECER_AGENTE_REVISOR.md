@@ -3,7 +3,7 @@
 > **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
 
 **Status Final:** **APROVADO** (`8/8` verificações aprovadas)  
-**Data/Hora UTC:** `2026-12-01T15:17:43Z`  
+**Data/Hora UTC:** `2026-12-01T15:37:04Z`  
 **Script Auditor:** [`src/agents/agente_revisor.py`](../src/agents/agente_revisor.py)
 
 ## Resumo das Verificações Executadas
@@ -17,7 +17,7 @@
 | 5 | `Auditoria_Independente_Zero_PII` | **APROVADO** | Verificados 17 arquivos CSV publicos; falhas=0 |
 | 6 | `Integridade_SHA256_Bases_Saneadas` | **APROVADO** | compras_publico_saneado_lgpd.csv: OK; siop_acao2000_gnd3_publico.csv: OK; siop_acao2000_elem30_publico.csv: OK |
 | 7 | `Protecao_Gitignore_Arquivo_Bruto` | **APROVADO** | Arquivo bruto com nomeFornecedor/MEI explicitamente bloqueado no .gitignore |
-| 8 | `Completude_Entregaveis_Obrigatorios` | **APROVADO** | Presentes 30/30 artefatos; faltantes=[] |
+| 8 | `Completude_Entregaveis_Obrigatorios` | **APROVADO** | Presentes 32/32 artefatos; faltantes=[] |
 
 ## Conclusão de Segunda Linha
 

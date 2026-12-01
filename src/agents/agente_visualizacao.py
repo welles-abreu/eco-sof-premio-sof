@@ -52,6 +52,12 @@ def fmt_int(valor: int) -> str:
 def setup_mpl() -> None:
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
+        "font.size": 11.5,
+        "axes.titlesize": 13.5,
+        "axes.labelsize": 11.5,
+        "xtick.labelsize": 10.5,
+        "ytick.labelsize": 10.5,
+        "legend.fontsize": 10.5,
         "axes.edgecolor": COR_CINZA_LINHA,
         "axes.linewidth": 0.8,
         "axes.facecolor": "#FFFFFF",
@@ -81,18 +87,18 @@ def gerar_fig1_compras_catmat(out_dir: Path, vis_dir: Path, sumario: Dict[str, A
     ax1.barh(y + h / 2, df_itens["pct_economia_moderada"], height=h, color=COR_AZUL_MED, alpha=0.82, label="Cenário Moderado (Acima da Mediana → Mediana)")
 
     for i, (_, r) in enumerate(df_itens.iterrows()):
-        ax1.text(r["pct_economia_conservadora"] + 0.25, i - h / 2, f"{r['pct_economia_conservadora']:.2f}%", va="center", fontsize=8.5, fontweight="bold", color=COR_TEAL)
-        ax1.text(r["pct_economia_moderada"] + 0.25, i + h / 2, f"{r['pct_economia_moderada']:.2f}%", va="center", fontsize=8.2, color=COR_AZUL_ESC)
+        ax1.text(r["pct_economia_conservadora"] + 0.25, i - h / 2, f"{r['pct_economia_conservadora']:.2f}%", va="center", fontsize=10.5, fontweight="bold", color=COR_TEAL)
+        ax1.text(r["pct_economia_moderada"] + 0.25, i + h / 2, f"{r['pct_economia_moderada']:.2f}%", va="center", fontsize=10.2, color=COR_AZUL_ESC)
 
     ax1.set_yticks(y)
-    ax1.set_yticklabels([f"{r['nomeCurtoEcoSof']}\n(CATMAT {r['codigoItemCatalogo']})" for _, r in df_itens.iterrows()], fontsize=8.5)
-    ax1.set_xlabel("Economia Potencial sobre o Valor Homologado (%) — 100% da Quantidade Preservada", fontsize=9)
-    ax1.set_title("A. Economia por Item CATMAT (Estratificação 5 Chaves)", fontsize=11, fontweight="bold", color=COR_AZUL_ESC, pad=10)
-    ax1.set_xlim(0, max(df_itens["pct_economia_moderada"].max() * 1.22, 18))
+    ax1.set_yticklabels([f"{r['nomeCurtoEcoSof']}\n(CATMAT {r['codigoItemCatalogo']})" for _, r in df_itens.iterrows()], fontsize=10.2)
+    ax1.set_xlabel("Economia Potencial sobre o Valor Homologado (%) — 100% da Quantidade Preservada", fontsize=11)
+    ax1.set_title("A. Economia por Item CATMAT (Estratificação 5 Chaves)", fontsize=13, fontweight="bold", color=COR_AZUL_ESC, pad=10)
+    ax1.set_xlim(0, max(df_itens["pct_economia_moderada"].max() * 1.25, 22))
     ax1.grid(axis="x", alpha=0.7)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(loc="lower right", frameon=True, fontsize=8.2)
+    ax1.legend(loc="lower right", frameon=True, fontsize=10.0)
 
     # Painel B: SISPP vs SISRP
     formas = ["SISPP\n(Compra Tradicional\nAvulsa)", "SISRP\n(Registro de Preços\nCompartilhado)"]
@@ -109,14 +115,14 @@ def gerar_fig1_compras_catmat(out_dir: Path, vis_dir: Path, sumario: Dict[str, A
             f"{v:.2f}%\n({fmt_brl(ec, True)})\nn = {n}",
             ha="center",
             va="bottom",
-            fontsize=9,
+            fontsize=11.2,
             fontweight="bold",
             color=COR_TEXTO,
         )
     razao = mk["sispp_economia_conservadora_pct"] / mk["sisrp_economia_conservadora_pct"] if mk["sisrp_economia_conservadora_pct"] > 0 else 0
-    ax2.set_ylim(0, max(vals) * 1.38)
-    ax2.set_ylabel("Economia Conservadora Q3 (%)", fontsize=9)
-    ax2.set_title(f"B. Evidência Empírica: Avulsa vs. Ata\n(Dispersão {razao:.1f}× maior em SISPP)", fontsize=11, fontweight="bold", color=COR_AZUL_ESC, pad=10)
+    ax2.set_ylim(0, max(vals) * 1.42)
+    ax2.set_ylabel("Economia Conservadora Q3 (%)", fontsize=11)
+    ax2.set_title(f"B. Evidência Empírica: Avulsa vs. Ata\n(Dispersão {razao:.1f}× maior em SISPP)", fontsize=13, fontweight="bold", color=COR_AZUL_ESC, pad=10)
     ax2.grid(axis="y", alpha=0.7)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -157,7 +163,7 @@ def gerar_fig2_siop_execucao(out_dir: Path, vis_dir: Path) -> Path:
     for bars in (b1, b2, b3, b4):
         for bar in bars:
             h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.18, f"{h:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=COR_TEXTO)
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.22, f"{h:.2f}", ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=COR_TEXTO)
 
     # Anotação 2025: distingue saldo não empenhado (caducou) de Restos a Pagar (contratos em curso)
     row25 = df[df["exercicio"] == 2025].iloc[0]
@@ -167,23 +173,23 @@ def gerar_fig2_siop_execucao(out_dir: Path, vis_dir: Path) -> Path:
     ax.annotate(
         f"2025 — leitura correta:\n• Nunca empenhado (caducou): R$ {saldo25:.2f} bi\n• Empenhado e não pago → Restos a Pagar:\n  R$ {rp25:.2f} bi (contratos em curso, NÃO é sobra)",
         xy=(idx25 - 1.0 * w, row25["empenhado"] / 1e9 + 0.2),
-        xytext=(idx25 - 1.55, row25["lei_mais_credito"] / 1e9 + 1.2),
-        arrowprops=dict(arrowstyle="->", color=COR_CORAL, lw=1.4),
-        fontsize=8.2,
+        xytext=(idx25 - 1.55, row25["lei_mais_credito"] / 1e9 + 1.35),
+        arrowprops=dict(arrowstyle="->", color=COR_CORAL, lw=1.6),
+        fontsize=10.2,
         fontweight="bold",
         color=COR_CORAL,
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#FEF2F2", edgecolor=COR_CORAL, lw=0.9),
+        bbox=dict(boxstyle="round,pad=0.4", facecolor="#FEF2F2", edgecolor=COR_CORAL, lw=1.0),
     )
 
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{a}\n(fechado)" if a != "2026" else "2026*\n(em execução)" for a in anos], fontsize=9.5)
-    ax.set_ylabel("Bilhões de Reais (R$ bi)", fontsize=10)
-    ax.set_ylim(0, (df["lei_mais_credito"].max() / 1e9) * 1.28)
-    ax.set_title("ECO-SOF Pilar Macro (SIOP): Execução da Ação 2000 (Administração da Unidade) — GND 3 (Custeio)", fontsize=11.5, fontweight="bold", color=COR_AZUL_ESC, pad=12)
+    ax.set_xticklabels([f"{a}\n(fechado)" if a != "2026" else "2026*\n(em execução)" for a in anos], fontsize=11)
+    ax.set_ylabel("Bilhões de Reais (R$ bi)", fontsize=11.5)
+    ax.set_ylim(0, (df["lei_mais_credito"].max() / 1e9) * 1.32)
+    ax.set_title("ECO-SOF Pilar Macro (SIOP): Execução da Ação 2000 (Administração da Unidade) — GND 3 (Custeio)", fontsize=13.5, fontweight="bold", color=COR_AZUL_ESC, pad=12)
     ax.grid(axis="y", alpha=0.7)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper left", ncol=2, frameon=True, fontsize=8.5)
+    ax.legend(loc="upper left", ncol=2, frameon=True, fontsize=10.2)
 
     fig.text(
         0.01,
@@ -327,23 +333,23 @@ def gerar_fig4_matriz_ecosop(out_dir: Path, vis_dir: Path) -> Path:
             xy=(r["taxa_liq_media_trienio_pct"], r["pct_economia_conservadora"]),
             xytext=(dx, dy),
             textcoords="offset points",
-            fontsize=8.0,
+            fontsize=10.2,
             fontweight="bold",
             color=COR_AZUL_ESC,
-            bbox=dict(boxstyle="round,pad=0.18", facecolor="#FFFFFF", edgecolor="#CBD5E1", alpha=0.88, lw=0.6),
-            arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.8),
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#CBD5E1", alpha=0.92, lw=0.8),
+            arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.9),
         )
 
-    ax.text(x_lim_min + 1.2, y_lim_max * 0.93, "QUADRANTE 4: AÇÃO INTEGRADA\n(Preço acima da mediana + baixa liquidação no ano)", fontsize=8.5, fontweight="bold", color=COR_CORAL)
-    ax.text(86.2, y_lim_max * 0.93, "QUADRANTE 2: FOCO MICRO\n(Adesão a Atas / Trava Q3)", fontsize=8.5, fontweight="bold", color=COR_AMBAR)
-    ax.text(x_lim_min + 1.2, y_lim_max * 0.40, "QUADRANTE 3: FOCO MACRO\n(Cronograma de empenho e gestão de RP)", fontsize=8.5, fontweight="bold", color=COR_AZUL_MED)
-    ax.text(86.2, y_lim_max * 0.40, "QUADRANTE 1: BENCHMARK\n(Alta Eficiência Micro & Macro)", fontsize=8.5, fontweight="bold", color=COR_VERDE)
+    ax.text(x_lim_min + 1.2, y_lim_max * 0.92, "QUADRANTE 4: AÇÃO INTEGRADA\n(Preço acima da mediana + baixa liquidação no ano)", fontsize=10.5, fontweight="bold", color=COR_CORAL)
+    ax.text(86.2, y_lim_max * 0.92, "QUADRANTE 2: FOCO MICRO\n(Adesão a Atas / Trava Q3)", fontsize=10.5, fontweight="bold", color=COR_AMBAR)
+    ax.text(x_lim_min + 1.2, y_lim_max * 0.42, "QUADRANTE 3: FOCO MACRO\n(Cronograma de empenho e gestão de RP)", fontsize=10.5, fontweight="bold", color=COR_AZUL_MED)
+    ax.text(86.2, y_lim_max * 0.42, "QUADRANTE 1: BENCHMARK\n(Alta Eficiência Micro & Macro)", fontsize=10.5, fontweight="bold", color=COR_VERDE)
 
     ax.set_xlim(x_lim_min, x_lim_max)
     ax.set_ylim(-3.2, y_lim_max)
-    ax.set_xlabel("Dimensão Macro (SIOP 2023–2025): Taxa Média de Liquidação no próprio ano — Ação 2000 / GND 3 (%)", fontsize=9.5)
-    ax.set_ylabel("Dimensão Micro (Compras.gov.br): Potencial Conservador de Economia Q3 (%)", fontsize=9.5)
-    ax.set_title(f"Matriz ECO-SOF: Cruzamento Micro × Macro ({len(cruz)} Órgãos com ≥ 5 compras na cesta)", fontsize=11.5, fontweight="bold", color=COR_AZUL_ESC, pad=12)
+    ax.set_xlabel("Dimensão Macro (SIOP 2023–2025): Taxa Média de Liquidação no próprio ano — Ação 2000 / GND 3 (%)", fontsize=11)
+    ax.set_ylabel("Dimensão Micro (Compras.gov.br): Potencial Conservador de Economia Q3 (%)", fontsize=11)
+    ax.set_title(f"Matriz ECO-SOF: Cruzamento Micro × Macro ({len(cruz)} Órgãos com ≥ 5 compras na cesta)", fontsize=13.5, fontweight="bold", color=COR_AZUL_ESC, pad=12)
     ax.grid(True, alpha=0.55)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -385,12 +391,12 @@ def gerar_fig5_sintese_intervencoes(vis_dir: Path, sumario: Dict[str, Any]) -> P
     cores_a = [COR_TEAL, COR_AZUL_MED, "#0EA5E9", "#0284C7"]
     bars1 = ax1.bar(np.arange(len(labels_a)), vals_a, width=0.55, color=cores_a)
     for b, v in zip(bars1, vals_a):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 0.18, f"R$ {v:.2f} mi", ha="center", va="bottom", fontsize=9, fontweight="bold", color=COR_AZUL_ESC)
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.18, f"R$ {v:.2f} mi", ha="center", va="bottom", fontsize=11.2, fontweight="bold", color=COR_AZUL_ESC)
     ax1.set_xticks(np.arange(len(labels_a)))
-    ax1.set_xticklabels(labels_a, fontsize=8.2)
-    ax1.set_ylabel("Economia Financeira Direta (R$ Milhões)", fontsize=9.5)
+    ax1.set_xticklabels(labels_a, fontsize=9.6)
+    ax1.set_ylabel("Economia Financeira Direta (R$ Milhões)", fontsize=11)
     ax1.set_ylim(0, max(vals_a) * 1.28)
-    ax1.set_title("A. Economia Direta em Custeio (Eficiência de Preços)", fontsize=10.8, fontweight="bold", color=COR_AZUL_ESC, pad=10)
+    ax1.set_title("A. Economia Direta em Custeio (Eficiência de Preços)", fontsize=12.5, fontweight="bold", color=COR_AZUL_ESC, pad=10)
     ax1.grid(axis="y", alpha=0.7)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
@@ -409,12 +415,12 @@ def gerar_fig5_sintese_intervencoes(vis_dir: Path, sumario: Dict[str, Any]) -> P
     cores_b = [COR_AMBAR, COR_AZUL_MED, COR_VERDE]
     bars2 = ax2.bar(np.arange(len(labels_b)), vals_b, width=0.55, color=cores_b)
     for b, v in zip(bars2, vals_b):
-        ax2.text(b.get_x() + b.get_width() / 2, v + 1.5, f"R$ {v:.1f} mi", ha="center", va="bottom", fontsize=9, fontweight="bold", color=COR_AZUL_ESC)
+        ax2.text(b.get_x() + b.get_width() / 2, v + 1.8, f"R$ {v:.1f} mi", ha="center", va="bottom", fontsize=11.2, fontweight="bold", color=COR_AZUL_ESC)
     ax2.set_xticks(np.arange(len(labels_b)))
-    ax2.set_xticklabels(labels_b, fontsize=8.2)
-    ax2.set_ylabel("Crédito ocioso (R$ Milhões)", fontsize=9.5)
+    ax2.set_xticklabels(labels_b, fontsize=9.6)
+    ax2.set_ylabel("Crédito ocioso (R$ Milhões)", fontsize=11)
     ax2.set_ylim(0, max(vals_b) * 1.25)
-    ax2.set_title("B. Remanejamento de Crédito Ocioso (Sem Corte)", fontsize=10.8, fontweight="bold", color=COR_AZUL_ESC, pad=10)
+    ax2.set_title("B. Remanejamento de Crédito Ocioso (Sem Corte)", fontsize=12.5, fontweight="bold", color=COR_AZUL_ESC, pad=10)
     ax2.grid(axis="y", alpha=0.7)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -454,8 +460,8 @@ def gerar_fig6_expansao_replicabilidade(out_dir: Path, vis_dir: Path, sumario: D
     ax1.barh(y1 + h / 2, a2000["economia_potencial_moderada_brl"] / 1e6, height=h, color=COR_AZUL_MED, alpha=0.85, label="Cenário Moderado (Cobertura 25%–50%)")
 
     for i, (_, r) in enumerate(a2000.iterrows()):
-        ax1.text(r["economia_potencial_conservadora_brl"] / 1e6 + 0.5, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.2f} mi", va="center", fontsize=8.0, fontweight="bold", color=COR_TEAL, parse_math=False)
-        ax1.text(r["economia_potencial_moderada_brl"] / 1e6 + 0.5, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.2f} mi", va="center", fontsize=8.0, color=COR_AZUL_ESC, parse_math=False)
+        ax1.text(r["economia_potencial_conservadora_brl"] / 1e6 + 0.5, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.2f} mi", va="center", fontsize=10.2, fontweight="bold", color=COR_TEAL, parse_math=False)
+        ax1.text(r["economia_potencial_moderada_brl"] / 1e6 + 0.5, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.2f} mi", va="center", fontsize=10.2, color=COR_AZUL_ESC, parse_math=False)
 
     nomes_curtos = {
         "39": "El. 39 — Serviços PJ\n(Liq. R$ 3,32 bi)",
@@ -488,8 +494,8 @@ def gerar_fig6_expansao_replicabilidade(out_dir: Path, vis_dir: Path, sumario: D
     ax2.barh(y2 + h / 2, univ["economia_potencial_moderada_brl"] / 1e6, height=h, color=COR_AZUL_ESC, alpha=0.85, label="Moderado (R$ 1,06 bi/ano)")
 
     for i, (_, r) in enumerate(univ.iterrows()):
-        ax2.text(r["economia_potencial_conservadora_brl"] / 1e6 + 8, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.1f} mi", va="center", fontsize=8.0, fontweight="bold", color=COR_VERDE, parse_math=False)
-        ax2.text(r["economia_potencial_moderada_brl"] / 1e6 + 8, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.1f} mi", va="center", fontsize=8.0, color=COR_AZUL_ESC, parse_math=False)
+        ax2.text(r["economia_potencial_conservadora_brl"] / 1e6 + 8, i - h / 2, f"R$ {r['economia_potencial_conservadora_brl']/1e6:.1f} mi", va="center", fontsize=10.2, fontweight="bold", color=COR_VERDE, parse_math=False)
+        ax2.text(r["economia_potencial_moderada_brl"] / 1e6 + 8, i + h / 2, f"R$ {r['economia_potencial_moderada_brl']/1e6:.1f} mi", va="center", fontsize=10.2, color=COR_AZUL_ESC, parse_math=False)
 
     nomes_univ = {
         "30": "El. 30 — Mat. Consumo (R$ 28,34 bi)",

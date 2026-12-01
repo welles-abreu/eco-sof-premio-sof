@@ -185,6 +185,8 @@ def executar_agente_revisor(project_root: Path) -> Dict[str, Any]:
         "dashboard/index.html",
         "presentation/APRESENTACAO_5_MINUTOS.md",
         "presentation/slides_5min.html",
+        "presentation/video_tutorial.html",
+        "presentation/video_tutorial_ecosop.mp4",
         "docs/PROPOSTA_PREMIO_SOF.md",
         "docs/RELATORIO_COMPLETO.md",
         "docs/GLOSSARIO_DE_DADOS.md",
