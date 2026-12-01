@@ -1,5 +1,7 @@
 # Relatório Técnico Completo — Projeto ECO-SOF
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 **Radar Inteligente de Eficiência do Custeio Administrativo (Ação 2000 & Material de Consumo)**  
 *Arquitetura Multiagentes Especialistas com Dados Abertos Oficiais (SIOP + Compras.gov.br), Conformidade LGPD e Intervenções Sem Prejuízo às Políticas Públicas*
 

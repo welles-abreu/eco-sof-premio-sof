@@ -216,6 +216,8 @@ def executar_agente_revisor(project_root: Path) -> Dict[str, Any]:
     linhas_md = [
         "# Parecer Independente de Integridade — Agente 6 (Auditor / Revisor)",
         "",
+        "> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**",
+        "",
         f"**Status Final:** **{parecer_final}** (`{aprovados}/{len(checks)}` verificações aprovadas)  ",
         f"**Data/Hora UTC:** `{parecer['timestamp_utc']}`  ",
         "**Script Auditor:** [`src/agents/agente_revisor.py`](../src/agents/agente_revisor.py)",

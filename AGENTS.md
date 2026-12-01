@@ -1,5 +1,7 @@
 # AGENTS.md — Arquitetura Multiagentes Especialistas do Projeto ECO-SOF
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 > Este documento define o protocolo formal de papéis, contratos de dados, salvaguardas de segurança/LGPD e governança dos **6 Agentes Especialistas** que compõem o ecossistema **ECO-SOF** (*Radar Inteligente de Eficiência do Custeio Administrativo — Prêmio SOF*).
 > Uma cópia espelhada em português (`agentes.md`) é mantida na raiz do repositório para facilidade de leitura.
 

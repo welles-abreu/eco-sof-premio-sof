@@ -1,5 +1,7 @@
 # Glossário Conceitual e Dicionário de Dados — Projeto ECO-SOF
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 Este documento explica, em linguagem clara e precisa, todos os conceitos orçamentários, estatísticos, de Inteligência Artificial, de Segurança da Informação e de LGPD utilizados no **ECO-SOF**, além de documentar integralmente o esquema de colunas das bases abertas disponibilizadas neste repositório.
 
 ---

@@ -12,38 +12,38 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 28px; }
-    .slide { display: none; width: 100%; max-width: 1220px; height: 100%; max-height: 700px; background: var(--card); border-radius: 16px; padding: 30px 38px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); flex-direction: column; justify-content: space-between; overflow: auto; }
+    .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 14px 22px; min-height: 0; }
+    .slide { display: none; width: 100%; max-width: 1380px; height: 100%; max-height: 820px; background: var(--card); border-radius: 16px; padding: 30px 42px; box-shadow: 0 20px 50px rgba(0,0,0,0.4); flex-direction: column; justify-content: space-between; overflow: auto; }
     .slide.active { display: flex; }
     .slide.cover { background: linear-gradient(135deg, var(--navy) 0%, #153E70 65%, #0F766E 100%); color: #fff; }
-    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 999px; background: #E0F2FE; color: var(--navy); margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 0.90rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 5px 14px; border-radius: 999px; background: #E0F2FE; color: var(--navy); margin-bottom: 10px; }
     .cover .tag { background: rgba(255,255,255,0.18); color: #CCFBF1; border: 1px solid rgba(255,255,255,0.3); }
-    h1 { margin: 0 0 12px; font-size: 2.3rem; line-height: 1.15; }
-    h2 { margin: 0 0 10px; font-size: 1.55rem; color: var(--navy); }
-    p.lead { font-size: 1.05rem; color: var(--muted); margin: 0 0 14px; }
-    .cover p.lead { color: #E2E8F0; max-width: 900px; font-size: 1.15rem; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .box { background: #F8FAFC; border: 1px solid var(--border); border-left: 5px solid var(--teal); border-radius: 10px; padding: 14px 16px; }
+    h1 { margin: 0 0 14px; font-size: 2.65rem; line-height: 1.15; }
+    h2 { margin: 0 0 12px; font-size: 1.82rem; line-height: 1.2; color: var(--navy); }
+    p.lead { font-size: 1.14rem; line-height: 1.45; color: var(--muted); margin: 0 0 12px; }
+    .cover p.lead { color: #E2E8F0; max-width: 1020px; font-size: 1.30rem; line-height: 1.45; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .box { background: #F8FAFC; border: 1px solid var(--border); border-left: 5px solid var(--teal); border-radius: 10px; padding: 16px 18px; }
     .box.blue { border-left-color: var(--blue); }
     .box.green { border-left-color: var(--green); }
     .box.amber { border-left-color: var(--amber); }
     .box.red { border-left-color: var(--red); }
-    .box h3 { margin: 0 0 6px; font-size: 1rem; color: var(--navy); }
-    .box p, .box li { margin: 4px 0; font-size: 0.9rem; color: var(--text); }
-    .big-num { font-size: 1.8rem; font-weight: 800; color: var(--navy); margin: 4px 0; }
+    .box h3 { margin: 0 0 8px; font-size: 1.16rem; color: var(--navy); }
+    .box p, .box li { margin: 4px 0; font-size: 1.04rem; line-height: 1.42; color: var(--text); }
+    .big-num { font-size: 2.15rem; font-weight: 800; color: var(--navy); margin: 6px 0; }
     img.chart { width: 100%; max-height: 410px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
-    .sources { font-size: 0.78rem; color: var(--muted); border-top: 1px solid #E2E8F0; padding-top: 8px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .sources { font-size: 0.90rem; color: var(--muted); border-top: 1px solid #E2E8F0; padding-top: 10px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
     .cover .sources { color: #CBD5E1; border-top-color: rgba(255,255,255,0.2); }
     a { color: var(--blue); font-weight: 600; text-decoration: none; }
     .cover a { color: #99F6E4; }
     a:hover { text-decoration: underline; }
-    .controls { background: #0F294A; color: #fff; padding: 10px 28px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--teal); font-size: 0.88rem; }
-    .controls button { background: #1E5AA8; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-right: 6px; }
+    .controls { background: #0F294A; color: #fff; padding: 10px 28px; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--teal); font-size: 0.98rem; }
+    .controls button { background: #1E5AA8; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; margin-right: 6px; }
     .controls button:hover { background: var(--teal); }
-    .timer { font-family: monospace; font-size: 1.05rem; font-weight: 700; background: rgba(255,255,255,0.12); padding: 4px 12px; border-radius: 8px; }
-    ul.clean { padding-left: 18px; margin: 6px 0; }
-    ul.clean li { margin-bottom: 6px; font-size: 0.94rem; }
+    .timer { font-family: monospace; font-size: 1.15rem; font-weight: 700; background: rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 8px; }
+    ul.clean { padding-left: 20px; margin: 6px 0; }
+    ul.clean li { margin-bottom: 6px; font-size: 1.02rem; line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -125,7 +125,7 @@
       <span class="tag">3 · Rigor Anti-Superestimação & IA Explicável (1:45 – 2:20)</span>
       <h2>Estratificação em 5 Chaves + Segregação Cadastral + IQR/MAD + Isolation Forest</h2>
       <img class="chart" src="../visuals/fig1_dispersao_economia_catmat.png" alt="Economia por item CATMAT e SISPP vs SISRP" />
-      <p class="lead" style="font-size:0.9rem; margin-top:8px;">
+      <p class="lead" style="font-size:1.06rem; margin-top:8px;">
         <strong>Rigor metodológico:</strong> Comparamos somente compras idênticas em <code>CATMAT | Unidade | Capacidade | Medida | Ano</code> (42 estratos, 1.422 compras em 27 UFs). <strong>82 possíveis divergências cadastrais</strong> (&gt;3× ou &lt;0,33× da mediana) foram segregadas e excluídas da economia para evitar inflação artificial. <strong>94 anomalias</strong> confirmadas via <em>Isolation Forest</em>.
       </p>
     </div>
@@ -141,7 +141,7 @@
       <span class="tag">4 · Inovação Inédita (2:20 – 3:05)</span>
       <h2>Matriz Estratégica ECO-SOF: Cruzamento Direto Micro (Compras) × Macro (SIOP)</h2>
       <img class="chart" src="../visuals/fig4_matriz_ecosop_micro_macro.png" alt="Matriz Micro x Macro ECO-SOF" />
-      <p class="lead" style="font-size:0.88rem; margin-top:6px;">
+      <p class="lead" style="font-size:1.06rem; margin-top:8px;">
         Ligação oficial via chave <code>codigoOrgao = codigo_uo</code> (<strong>9 órgãos com ≥ 5 compras homogêneas</strong>): distingue cirurgicamente órgãos que demandam <strong>Ação Integrada</strong> (PF, Exército, IMBEL), <strong>Foco Macro</strong> (EMBRAPA, Aeronáutica, EBSERH) e <strong>Benchmark</strong> (Marinha, FIOCRUZ, Presidência).
       </p>
     </div>
@@ -184,7 +184,7 @@
       <span class="tag">6 · Replicabilidade &amp; Expansão para Outros Gastos (3:55 – 4:30)</span>
       <h2>Modelo Replicável: De R$ 29–73,7 mi/ano (Ação 2000) a R$ 471,5 mi–1,06 bi/ano (GND 3 União)</h2>
       <img class="chart" src="../visuals/fig6_expansao_replicabilidade.png" alt="Replicabilidade ECO-SOF para outros gastos" style="max-height:385px;" />
-      <p class="lead" style="font-size:0.86rem; margin-top:6px;">
+      <p class="lead" style="font-size:1.04rem; margin-top:8px;">
         Usando dados reais do <strong>SIOP 2025</strong> (Elementos <code>39</code> Serviços PJ, <code>37</code> Locação M.O., <code>40</code> TIC, <code>33</code> Passagens e <code>30</code> Consumo) e módulos <code>CATMAT</code>/<code>CATSER</code> do Compras.gov.br (ou PNCP para estados/municípios), preservando 100% das entregas e pisos CCT.
       </p>
     </div>
@@ -202,24 +202,24 @@
       <div class="grid-2" style="margin-top:14px;">
         <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#5EEAD4; color:#fff;">
           <h3 style="color:#99F6E4;">Produtos Entregáveis (Links Públicos GitHub)</h3>
-          <ul class="clean" style="color:#E2E8F0; font-size:0.86rem;">
+          <ul class="clean" style="color:#E2E8F0; font-size:0.98rem;">
             <li><strong>Repositório:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof" target="_blank">github.com/welles-abreu/eco-sof-premio-sof</a></li>
             <li><strong>Programa &amp; Agentes:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/src/main.py" target="_blank">src/main.py</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/AGENTS.md" target="_blank">AGENTS.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/agentes.md" target="_blank">agentes.md</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/tests/test_ecosop.py" target="_blank">Testes</a></li>
             <li><strong>Documentação:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md" target="_blank">Proposta SOF</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_COMPLETO.md" target="_blank">Relatório Completo</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/GLOSSARIO_DE_DADOS.md" target="_blank">Glossário</a></li>
             <li><strong>LGPD &amp; Auditoria:</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/RELATORIO_LGPD_SEGURANCA.md" target="_blank">Relatório LGPD</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PARECER_AGENTE_REVISOR.md" target="_blank">Parecer Revisor (8/8 OK)</a></li>
             <li><strong>Bases Abertas (0 PII):</strong> <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/processed" target="_blank">data/processed/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/tree/main/data/outputs" target="_blank">data/outputs/</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/data/outputs/eco_sof_bases_consolidadas.xlsx" target="_blank">Excel (9 abas)</a></li>
-            <li><strong>Dashboard &amp; Infográfico:</strong> <a href="https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/dashboard/index.html" target="_blank">Dashboard Web (Preview)</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png" target="_blank">Infográfico</a> · <a href="https://htmlpreview.github.io/?https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/presentation/slides_5min.html" target="_blank">Slides Web</a></li>
+            <li><strong>Dashboard &amp; Infográfico:</strong> <a href="https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html" target="_blank">Dashboard Interativo (Pages)</a> · <a href="https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/visuals/infografico_processo_ecosop.png" target="_blank">Infográfico</a> · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" target="_blank">Slides Pages</a></li>
           </ul>
         </div>
         <div class="box" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); border-left-color:#34D399; color:#fff;">
           <h3 style="color:#A7F3D0;">Implantação na SOF/MPO em 90 Dias (R$ 0 Licença)</h3>
-          <ul class="clean" style="color:#E2E8F0; font-size:0.88rem;">
+          <ul class="clean" style="color:#E2E8F0; font-size:1.0rem;">
             <li><strong>Dias 1–30:</strong> Expandir para Top 100 itens CATMAT + CATSER (Serviços PJ/TIC) junto à Central de Compras/MGI.</li>
             <li><strong>Dias 31–60:</strong> Acoplar o radar de crédito nunca empenhado às janelas bimestrais (RARDP) e PLOA.</li>
             <li><strong>Dias 61–90:</strong> Piloto conjunto SOF + MGI nos <strong>9 órgãos prioritários</strong> da Matriz ECO-SOF.</li>
           </ul>
           <p style="color:#A7F3D0; margin-top:12px; font-weight:700;">Fontes Oficiais:</p>
-          <p style="font-size:0.82rem; color:#E2E8F0;">
+          <p style="font-size:0.94rem; color:#E2E8F0;">
             <a href="https://www1.siop.planejamento.gov.br/siopdoc/doku.php/acesso_publico:dados_abertos" target="_blank">SIOP/SOF</a> · <a href="https://dadosabertos.compras.gov.br/swagger-ui/index.html" target="_blank">Compras.gov.br</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank">Lei 14.133/21</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank">LGPD</a>
           </p>
         </div>

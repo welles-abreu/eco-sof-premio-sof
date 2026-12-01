@@ -1,5 +1,7 @@
 # agentes.md — Arquitetura Multiagentes Especialistas (Projeto ECO-SOF)
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 > Este arquivo (`agentes.md`) documenta em português a arquitetura de **6 Agentes Especialistas** do projeto **ECO-SOF**, espelhando a especificação técnica em [`AGENTS.md`](AGENTS.md).
 
 ## Visão Geral do Fluxo Multiagentes

@@ -1,5 +1,7 @@
 # Proposta de Projeto — Prêmio SOF (Categoria: Soluções em Dados Orçamentários)
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 **Título:** **ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo (Ação 2000 & Material de Consumo)**  
 **Subtítulo:** *Arquitetura Multiagentes Especialistas Integrando Dados Abertos do SIOP e do Compras.gov.br para Gerar Economia e Espaço Fiscal Sem Prejuízo às Políticas Públicas*  
 **Alinhamento Institucional:** Secretaria de Orçamento Federal (SOF/MPO) & Escola Nacional de Administração Pública (ENAP) — Tema Central: *Revisão de Gastos (Spending Review), Qualidade do Gasto Público e Uso Responsável de IA em Dados Orçamentários*.

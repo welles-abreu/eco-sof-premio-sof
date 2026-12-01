@@ -1,5 +1,7 @@
 # Relatório de Segurança da Informação e Conformidade LGPD (RIPD Simplificado) — Projeto ECO-SOF
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 **Responsável Automatizado:** Agente 3 — Guardião LGPD & Segurança da Informação (`src/agents/agente_lgpd.py`)  
 **Verificação Independente:** Agente 6 — Auditor / Revisor de Integridade (`src/agents/agente_revisor.py`)  
 **Status Final:** **CONFORME — ZERO DADOS PESSOAIS NAS BASES PUBLICADAS**

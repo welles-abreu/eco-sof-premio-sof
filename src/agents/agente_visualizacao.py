@@ -780,8 +780,13 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
 </head>
 <body>
 <header>
-  <h1>ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo</h1>
-  <p>Solução aberta multiagentes cruzando <strong>Dados Abertos do SIOP (Ação 2000 / GND 3)</strong> com <strong>Preços Praticados no Compras.gov.br (CATMAT)</strong> para gerar economia real e espaço fiscal sem cortar políticas públicas finalísticas.</p>
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+    <div>
+      <h1>ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo</h1>
+      <p>Solução aberta multiagentes cruzando <strong>Dados Abertos do SIOP (Ação 2000 / GND 3)</strong> com <strong>Preços Praticados no Compras.gov.br (CATMAT)</strong> para gerar economia real e espaço fiscal sem cortar políticas públicas finalísticas.</p>
+    </div>
+    <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" style="background:#0F766E; color:#fff; padding:10px 18px; border-radius:8px; font-weight:700; border:1px solid #5EEAD4; white-space:nowrap;">← Voltar à Apresentação (5 min)</a>
+  </div>
   <div class="badge-row">
     <span class="badge ok">LGPD: 0 PII Publicado (204 MEIs + 1 CPF expurgados)</span>
     <span class="badge">Dados Reais 2023–2026 (SIOP + Compras.gov.br)</span>
@@ -971,7 +976,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
 </main>
 
 <footer>
-  ECO-SOF — Projeto Aberto Multiagentes para o Prêmio SOF (SOF/MPO &amp; ENAP) · Dados 100% oficiais SIOP + Compras.gov.br · Conformidade LAI + LGPD.
+  ECO-SOF — Projeto Aberto Multiagentes para o Prêmio SOF (SOF/MPO &amp; ENAP) · Dados 100% oficiais SIOP + Compras.gov.br · Conformidade LAI + LGPD · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html">← Voltar à Apresentação (5 min)</a>
 </footer>
 
 <script>

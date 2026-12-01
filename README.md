@@ -1,5 +1,7 @@
 # ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo
 
+> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Abrir Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+
 [![Prêmio SOF](https://img.shields.io/badge/Pr%C3%AAmio%20SOF-Solu%C3%A7%C3%B5es%20em%20Dados%20Or%C3%A7ament%C3%A1rios-0F294A?style=flat-square)](docs/PROPOSTA_PREMIO_SOF.md)
 [![LGPD](https://img.shields.io/badge/LGPD%20%26%20LAI-0%20PII%20Publicado-0F766E?style=flat-square)](docs/RELATORIO_LGPD_SEGURANCA.md)
 [![Dados Oficiais](https://img.shields.io/badge/Dados%20Oficiais-SIOP%20%2B%20Compras.gov.br%20(2023--2026)-1E5AA8?style=flat-square)](data/metadata/manifesto_coleta.json)
