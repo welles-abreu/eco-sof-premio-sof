@@ -1,6 +1,8 @@
 # ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo
 
-> **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Abrir Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
+> **[← Voltar à Apresentação Executiva (10 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Abrir Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)** · **[▶ Vídeo Tutorial](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/video_tutorial.html)**
+>
+> **⚠ Projeto em Elaboração (Beta):** Este repositório apresenta um protótipo em construção, sujeito a revisões e mudanças metodológicas, com a finalidade de receber críticas construtivas e sugestões de melhoria. Canal aberto para feedback via **[LinkedIn (Welles Matias de Abreu)](https://www.linkedin.com/in/welles-abreu)** ou [GitHub Issues](https://github.com/welles-abreu/eco-sof-premio-sof/issues).
 
 [![Prêmio SOF](https://img.shields.io/badge/Pr%C3%AAmio%20SOF-Solu%C3%A7%C3%B5es%20em%20Dados%20Or%C3%A7ament%C3%A1rios-0F294A?style=flat-square)](docs/PROPOSTA_PREMIO_SOF.md)
 [![LGPD](https://img.shields.io/badge/LGPD%20%26%20LAI-0%20PII%20Publicado-0F766E?style=flat-square)](docs/RELATORIO_LGPD_SEGURANCA.md)

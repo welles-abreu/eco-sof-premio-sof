@@ -1,9 +1,11 @@
-# Apresentação Executiva — 5 Minutos Exatos (Prêmio SOF)
+# Roteiro da Apresentação Executiva (Prêmio SOF)
+
+> **⚠ Projeto em Elaboração:** Este projeto encontra-se em desenvolvimento e sujeito a alterações, com a finalidade de receber críticas e sugestões de melhoria via **[LinkedIn (Welles Matias de Abreu)](https://www.linkedin.com/in/welles-abreu)**.
 
 **Projeto:** **ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo**  
-**Tempo Total:** **5 minutos (300 segundos)** · **8 Slides**  
-**Versão Interativa com Cronômetro e Gráficos:** [`presentation/slides_5min.html`](slides_5min.html)  
-**Repositório GitHub (Código, Dados, Dashboard e Relatórios):** [https://github.com/welles-abreu/eco-sof-premio-sof](https://github.com/welles-abreu/eco-sof-premio-sof)
+**Deck Web (10 min · 12 Slides):** https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html  
+**Vídeo Tutorial Narrado:** https://welles-abreu.github.io/eco-sof-premio-sof/presentation/video_tutorial.html  
+**Repositório GitHub (Código, Dados, Dashboard e Relatórios):** https://github.com/welles-abreu/eco-sof-premio-sof
 
 ---
 

@@ -3,7 +3,7 @@
 > **[← Voltar à Apresentação Executiva (5 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)**
 
 **Status Final:** **APROVADO** (`8/8` verificações aprovadas)  
-**Data/Hora UTC:** `2026-12-01T15:37:04Z`  
+**Data/Hora UTC:** `2026-12-05T14:10:55Z`  
 **Script Auditor:** [`src/agents/agente_revisor.py`](../src/agents/agente_revisor.py)
 
 ## Resumo das Verificações Executadas

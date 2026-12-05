@@ -791,9 +791,13 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
       <h1>ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo</h1>
       <p>Solução aberta multiagentes cruzando <strong>Dados Abertos do SIOP (Ação 2000 / GND 3)</strong> com <strong>Preços Praticados no Compras.gov.br (CATMAT)</strong> para gerar economia real e espaço fiscal sem cortar políticas públicas finalísticas.</p>
     </div>
-    <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" style="background:#0F766E; color:#fff; padding:10px 18px; border-radius:8px; font-weight:700; border:1px solid #5EEAD4; white-space:nowrap;">← Voltar à Apresentação (5 min)</a>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="https://www.linkedin.com/in/welles-abreu" target="_blank" style="background:#0A66C2; color:#fff; padding:10px 16px; border-radius:8px; font-weight:700; border:1px solid #93C5FD; white-space:nowrap;">💬 Críticas via LinkedIn</a>
+      <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html" style="background:#0F766E; color:#fff; padding:10px 18px; border-radius:8px; font-weight:700; border:1px solid #5EEAD4; white-space:nowrap;">← Voltar à Apresentação (10 min)</a>
+    </div>
   </div>
   <div class="badge-row">
+    <span class="badge" style="background:rgba(251,191,36,0.22); border-color:#FBBF24; color:#FEF3C7;">Projeto em Elaboração (Beta) · Sujeito a Mudanças e Críticas</span>
     <span class="badge ok">LGPD: 0 PII Publicado (204 MEIs + 1 CPF expurgados)</span>
     <span class="badge">Dados Reais 2023–2026 (SIOP + Compras.gov.br)</span>
     <span class="badge">Arquitetura 6 Agentes Especialistas</span>
@@ -982,7 +986,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
 </main>
 
 <footer>
-  ECO-SOF — Projeto Aberto Multiagentes para o Prêmio SOF (SOF/MPO &amp; ENAP) · Dados 100% oficiais SIOP + Compras.gov.br · Conformidade LAI + LGPD · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html">← Voltar à Apresentação (5 min)</a>
+  ECO-SOF — Projeto em Elaboração (sujeito a mudanças) · Críticas e sugestões via <a href="https://www.linkedin.com/in/welles-abreu" target="_blank">LinkedIn</a> · <a href="https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html">← Voltar à Apresentação (10 min)</a>
 </footer>
 
 <script>

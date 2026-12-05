@@ -1,7 +1,7 @@
 {
   "agente": "agente_analise",
   "versao_metodologica": "2.0_estratificacao_estrita_5_chaves",
-  "timestamp_utc": "2026-12-01T02:49:01Z",
+  "timestamp_utc": "2026-12-05T14:10:49Z",
   "micro_kpis": {
     "total_registros_saneados": 1773,
     "registros_homogeneos_analisados": 1422,
