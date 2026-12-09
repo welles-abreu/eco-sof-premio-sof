@@ -82,7 +82,7 @@ CESTA_CATMAT: List[Dict[str, Any]] = [
 
 REGRAS_ORCAMENTARIAS: Dict[str, Any] = {
     "projeto": "ECO-SOF — Radar Inteligente de Eficiência do Custeio Administrativo",
-    "premio_alvo": "Prêmio SOF — Categoria Soluções em Dados Orçamentários (SOF/MPO & ENAP)",
+    "premio_alvo": "Soluções em Dados Orçamentários (Dados Abertos)",
     "principio_inegociavel": (
         "Preservação integral das políticas públicas finalísticas: nenhuma intervenção "
         "reduz quantidade física adquirida de insumos nem corta dotações abaixo da "

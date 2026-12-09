@@ -177,7 +177,7 @@ def render_frame(cena: Dict[str, Any], project_root: Path, out_png: Path) -> Non
     f_bul = _get_font(24, bold=False)
     f_foot = _get_font(17, bold=False)
 
-    draw.text((40, 14), "ECO-SOF · VÍDEO TUTORIAL (PRÊMIO SOF)", font=f_tag, fill="#5EEAD4")
+    draw.text((40, 14), "ECO-SOF · VÍDEO TUTORIAL", font=f_tag, fill="#5EEAD4")
     draw.text((40, 44), cena["titulo"], font=f_title, fill="#FFFFFF")
     draw.text((40, 86), cena["subtitulo"], font=f_sub, fill="#CBD5E1")
 

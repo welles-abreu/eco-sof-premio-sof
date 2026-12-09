@@ -28,7 +28,7 @@ from src.agents.agente_analise import executar_agente_analise
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="ECO-SOF — Pipeline Multiagentes Especialistas (Prêmio SOF)"
+        description="ECO-SOF — Pipeline Multiagentes Especialistas"
     )
     parser.add_argument(
         "--coletar",

@@ -9,7 +9,7 @@
 
 ## 1. Sumário Executivo
 
-O **ECO-SOF** é uma solução aberta e reproduzível desenvolvida com foco na categoria **Soluções em Dados Orçamentários do Prêmio SOF** (Secretaria de Orçamento Federal — SOF/MPO e Escola Nacional de Administração Pública — ENAP). Seu objetivo é demonstrar, de forma simples, auditável e sem exageros, como a integração entre **dados abertos do orçamento federal (SIOP)** e **dados abertos de preços praticados em contratações (Compras.gov.br)**, conduzida por uma **arquitetura de 6 agentes especialistas**, identifica oportunidades concretas de economia e espaço fiscal **sem prejudicar nenhum programa finalístico ou entrega ao cidadão**.
+O **ECO-SOF** é uma solução aberta e reproduzível desenvolvida com foco em **Soluções em Dados Orçamentários** e transparência fiscal. Seu objetivo é demonstrar, de forma simples, auditável e sem exageros, como a integração entre **dados abertos do orçamento federal (SIOP)** e **dados abertos de preços praticados em contratações (Compras.gov.br)**, conduzida por uma **arquitetura de 6 agentes especialistas**, identifica oportunidades concretas de economia e espaço fiscal **sem prejudicar nenhum programa finalístico ou entrega ao cidadão**.
 
 ### Principais Resultados Comprovados (Dados Reais 2023–2026)
 
@@ -190,6 +190,6 @@ Esses resultados evidenciam que o **ECO-SOF** não é apenas uma análise isolad
 6. **Lei Geral de Proteção de Dados Pessoais — LGPD (Lei nº 13.709/2018):** [https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)
 7. **Lei de Acesso à Informação — LAI (Lei nº 12.527/2011):** [https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm)
 8. **Lei de Finanças Públicas (Lei nº 4.320/1964):** [https://www.planalto.gov.br/ccivil_03/leis/l4320.htm](https://www.planalto.gov.br/ccivil_03/leis/l4320.htm)
-9. **Prêmio SOF — ENAP / Secretaria de Orçamento Federal:** [https://www.enap.gov.br](https://www.enap.gov.br) | [https://www.gov.br/planejamento/pt-br/acesso-a-informacao/institucional/unidades/sof](https://www.gov.br/planejamento/pt-br/acesso-a-informacao/institucional/unidades/sof)
+9. **ENAP / Secretaria de Orçamento Federal:** [https://www.enap.gov.br](https://www.enap.gov.br) | [https://www.gov.br/planejamento/pt-br/acesso-a-informacao/institucional/unidades/sof](https://www.gov.br/planejamento/pt-br/acesso-a-informacao/institucional/unidades/sof)
 10. **Iglewicz, B., & Hoaglin, D. C. (1993).** *How to Detect and Handle Outliers*. ASQC Basic References in Quality Control, Vol. 16 (base metodológica do Modified Z-Score / MAD).
 11. **Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008).** *Isolation Forest*. IEEE International Conference on Data Mining (ICDM), pp. 413–422.

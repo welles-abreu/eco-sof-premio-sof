@@ -1,4 +1,4 @@
-# Roteiro da Apresentação Executiva (Prêmio SOF)
+# Roteiro da Apresentação Executiva (ECO-SOF)
 
 > **⚠ Projeto em Elaboração:** Este projeto encontra-se em desenvolvimento e sujeito a alterações, com a finalidade de receber críticas e sugestões de melhoria via **[LinkedIn (Welles Matias de Abreu)](https://www.linkedin.com/in/welles-abreu)**.
 
@@ -13,8 +13,8 @@
 **Mensagem-chave:** *Como gerar economia real e espaço fiscal no Orçamento Federal sem cortar 1% das políticas públicas finalísticas?*
 - **ECO-SOF:** Arquitetura Multiagentes Especialistas integrando **SIOP (Orçamento)** + **Compras.gov.br (Preços Praticados)**.
 - **Foco:** Exclusivamente **despesas-meio** — Ação `2000` (Administração da Unidade), GND `3` (Custeio) e Elemento `30` (Material de Consumo).
-- **Links diretos:** [Repositório GitHub](https://github.com/welles-abreu/eco-sof-premio-sof) | [Proposta Prêmio SOF](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md)
-- **Fala sugerida (25s):** *"Olá, banca do Prêmio SOF. O ECO-SOF responde a uma pergunta simples: como abrir espaço fiscal e economizar no custeio federal sem prejudicar nenhum serviço ao cidadão? Pela primeira vez, integramos os dados abertos do SIOP com os preços reais do Compras.gov.br usando seis agentes especialistas auditáveis — atuando estritamente na despesa-meio, a Ação 2000."*
+- **Links diretos:** [Repositório GitHub](https://github.com/welles-abreu/eco-sof-premio-sof) | [Proposta Técnica](https://github.com/welles-abreu/eco-sof-premio-sof/blob/main/docs/PROPOSTA_PREMIO_SOF.md)
+- **Fala sugerida (25s):** *"O ECO-SOF responde a uma pergunta simples: como abrir espaço fiscal e economizar no custeio federal sem prejudicar nenhum serviço ao cidadão? Pela primeira vez, integramos os dados abertos do SIOP com os preços reais do Compras.gov.br usando seis agentes especialistas auditáveis — atuando estritamente na despesa-meio, a Ação 2000."*
 
 ---
 

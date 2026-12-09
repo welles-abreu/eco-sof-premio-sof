@@ -4,12 +4,12 @@
 >
 > **⚠ Projeto em Elaboração (Beta):** Este repositório apresenta um protótipo em construção, sujeito a revisões e mudanças metodológicas, com a finalidade de receber críticas construtivas e sugestões de melhoria. Canal aberto para feedback via **[LinkedIn (Welles Matias de Abreu)](https://www.linkedin.com/in/welles-abreu)** ou [GitHub Issues](https://github.com/welles-abreu/eco-sof-premio-sof/issues).
 
-[![Prêmio SOF](https://img.shields.io/badge/Pr%C3%AAmio%20SOF-Solu%C3%A7%C3%B5es%20em%20Dados%20Or%C3%A7ament%C3%A1rios-0F294A?style=flat-square)](docs/PROPOSTA_PREMIO_SOF.md)
+[![Soluções em Dados Orçamentários](https://img.shields.io/badge/Dados%20Or%C3%A7ament%C3%A1rios-Efici%C3%AAncia%20do%20Custeio-0F294A?style=flat-square)](docs/PROPOSTA_PREMIO_SOF.md)
 [![LGPD](https://img.shields.io/badge/LGPD%20%26%20LAI-0%20PII%20Publicado-0F766E?style=flat-square)](docs/RELATORIO_LGPD_SEGURANCA.md)
 [![Dados Oficiais](https://img.shields.io/badge/Dados%20Oficiais-SIOP%20%2B%20Compras.gov.br%20(2023--2026)-1E5AA8?style=flat-square)](data/metadata/manifesto_coleta.json)
 [![Multiagentes](https://img.shields.io/badge/Arquitetura-6%20Agentes%20Especialistas-15803D?style=flat-square)](AGENTS.md)
 
-Solução aberta, simples, inédita e 100% auditável voltada ao **Prêmio SOF (SOF/MPO & ENAP — Categoria Soluções em Dados Orçamentários)**. O **ECO-SOF** cruza **Dados Abertos do Orçamento Federal (SIOP — Ação 2000 / GND 3)** com **Preços Praticados no Compras.gov.br (CATMAT)** por meio de uma **arquitetura de 6 Agentes Especialistas**, propondo intervenções objetivas de economia e espaço fiscal com **0% de corte em políticas públicas finalísticas**.
+Solução aberta, simples, inédita e 100% auditável voltada a **Soluções em Dados Orçamentários**. O **ECO-SOF** cruza **Dados Abertos do Orçamento Federal (SIOP — Ação 2000 / GND 3)** com **Preços Praticados no Compras.gov.br (CATMAT)** por meio de uma **arquitetura de 6 Agentes Especialistas**, propondo intervenções objetivas de economia e espaço fiscal com **0% de corte em políticas públicas finalísticas**.
 
 ![Infográfico Completo do Processo Multiagentes ECO-SOF](visuals/infografico_processo_ecosop.png)
 
@@ -29,7 +29,7 @@ Solução aberta, simples, inédita e 100% auditável voltada ao **Prêmio SOF (
 
 ## Navegação Rápida por Todos os Entregáveis
 
-- **Proposta para o Prêmio SOF:** [`docs/PROPOSTA_PREMIO_SOF.md`](docs/PROPOSTA_PREMIO_SOF.md)
+- **Proposta Técnica:** [`docs/PROPOSTA_PREMIO_SOF.md`](docs/PROPOSTA_PREMIO_SOF.md)
 - **Relatório Técnico Completo:** [`docs/RELATORIO_COMPLETO.md`](docs/RELATORIO_COMPLETO.md)
 - **Apresentação para 5 Minutos:** [`presentation/APRESENTACAO_5_MINUTOS.md`](presentation/APRESENTACAO_5_MINUTOS.md) · **Deck Interativo com Cronômetro:** [`presentation/slides_5min.html`](presentation/slides_5min.html)
 - **Arquitetura Multiagentes Especialistas:** [`AGENTS.md`](AGENTS.md) e [`agentes.md`](agentes.md)

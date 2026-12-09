@@ -1,4 +1,4 @@
-# Proposta de Projeto — Prêmio SOF (Categoria: Soluções em Dados Orçamentários)
+# Proposta de Projeto — Soluções em Dados Orçamentários
 
 > **[← Voltar à Apresentação Executiva (10 min)](https://welles-abreu.github.io/eco-sof-premio-sof/presentation/slides_5min.html)** · **[Dashboard Interativo](https://welles-abreu.github.io/eco-sof-premio-sof/dashboard/index.html)** · **Status:** *Projeto em elaboração, sujeito a mudanças e aberto a críticas via [LinkedIn](https://www.linkedin.com/in/welles-abreu).*
 
@@ -21,7 +21,7 @@ Até hoje, esses dois mundos — o **orçamento (SIOP)** e o **preço pago na co
 
 ## 2. Ineditismo da Solução
 
-Enquanto soluções premiadas anteriormente no Prêmio SOF focaram em chatbots explicativos (*Lumi-A*, *Fale com o Orçamento*), fundos temáticos (*Fundeb Fácil*, *MIRA-CFEM*) ou apoio a emendas (*ALICE*), o **ECO-SOF** inaugura uma abordagem inédita em quatro frentes:
+Enquanto soluções anteriores focaram em chatbots explicativos (*Lumi-A*, *Fale com o Orçamento*), fundos temáticos (*Fundeb Fácil*, *MIRA-CFEM*) ou apoio a emendas (*ALICE*), o **ECO-SOF** inaugura uma abordagem inédita em quatro frentes:
 
 1. **Cruzamento oficial Micro × Macro via chave `codigoOrgao` (Compras.gov.br) = `codigo_uo` (SIOP):** constrói a **Matriz Estratégica ECO-SOF 2×2**, distinguindo exatamente quais órgãos precisam de *intervenção de preço* (atas centralizadas), quais precisam de *recalibração orçamentária* (empoçamento crônico) e quais demandam *ação integrada SOF + SEGES/MGI*.
 2. **Estratificação rigorosa anti-superestimação (5 chaves + segregação cadastral):** evita o erro comum de comparar caixas com unidades ou anos sob inflação, segregando automaticamente registros fora de `[0,33×; 3,0×]` da mediana para produzir estimativas conservadoras e auditáveis.
@@ -66,7 +66,7 @@ Mais do que um estudo pontual de 9 itens de consumo, o **ECO-SOF** foi projetado
 
 ---
 
-## 6. Aderência aos Critérios de Avaliação do Prêmio SOF (ENAP/SOF)
+## 6. Critérios de Qualidade e Avaliação Técnica
 
 1. **Relevância e Originalidade:** Endereça diretamente a agenda prioritária de *Spending Review* da SOF com o cruzamento inédito SIOP × Compras.gov.br.
 2. **Rigor Metodológico e Técnico:** Estratificação em 5 chaves, segregação de divergências cadastrais, estatística robusta (IQR/MAD) + IA explicável (`Isolation Forest`), testes automatizados e auditoria independente.

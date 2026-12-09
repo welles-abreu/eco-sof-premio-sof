@@ -561,7 +561,7 @@ def gerar_infografico(vis_dir: Path, sumario: Dict[str, Any], lgpd: Dict[str, An
     ax.text(5, 99.2, "ECO-SOF — ARQUITETURA MULTIAGENTES PARA EFICIÊNCIA DO GASTO PÚBLICO", fontsize=17.5, fontweight="bold", color="#FFFFFF")
     ax.text(5, 94.8, "Fluxo Ponta a Ponta (Dados Abertos SIOP + Compras.gov.br | Privacy by Design LGPD | IA Explicável | 0% Corte Finalístico)", fontsize=10.5, color="#CBD5E1")
     ax.add_patch(FancyBboxPatch((127, 93.2), 28, 7.6, boxstyle="round,pad=0.3,rounding_size=1.2", facecolor=COR_TEAL, edgecolor="#5EEAD4", lw=1.2))
-    ax.text(141, 98.1, "PRÊMIO SOF", fontsize=11, fontweight="bold", color="#FFFFFF", ha="center")
+    ax.text(141, 98.1, "DADOS ABERTOS", fontsize=11, fontweight="bold", color="#FFFFFF", ha="center")
     ax.text(141, 94.9, "Soluções em Dados Orçamentários", fontsize=7.6, color="#E2E8F0", ha="center")
 
     # Linha 1: 3 primeiros agentes (Etapas 1, 2, 3)
@@ -729,7 +729,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECO-SOF — Dashboard Interativo de Eficiência do Custeio Público (Prêmio SOF)</title>
+  <title>ECO-SOF — Dashboard Interativo de Eficiência do Custeio Público</title>
   <style>
     :root {{
       --navy: #0F294A; --blue: #1E5AA8; --teal: #0F766E; --green: #15803D;
@@ -801,7 +801,7 @@ def gerar_dashboard_html(project_root: Path, sumario: Dict[str, Any], lgpd: Dict
     <span class="badge ok">LGPD: 0 PII Publicado (204 MEIs + 1 CPF expurgados)</span>
     <span class="badge">Dados Reais 2023–2026 (SIOP + Compras.gov.br)</span>
     <span class="badge">Arquitetura 6 Agentes Especialistas</span>
-    <span class="badge">Prêmio SOF — Soluções em Dados Orçamentários</span>
+    <span class="badge">Soluções em Dados Orçamentários</span>
   </div>
 </header>
 
