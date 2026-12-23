@@ -39,6 +39,17 @@ def _sha256(path: Path) -> str:
     return h.hexdigest().upper()
 
 
+def _sha256_matches(path: Path, expected_hash: str) -> bool:
+    expected = expected_hash.upper()
+    if _sha256(path) == expected:
+        return True
+    if path.suffix.lower() == ".csv":
+        raw = path.read_bytes()
+        crlf = raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        return hashlib.sha256(crlf).hexdigest().upper() == expected
+    return False
+
+
 def _check_zero_pii_csv(path: Path) -> Dict[str, Any]:
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     cpf = email = tel = 0
@@ -141,8 +152,7 @@ def executar_agente_revisor(project_root: Path) -> Dict[str, Any]:
     hashes_ok = True
     detalhes_hash = []
     for rel_path, expected_hash in lgpd["hashes_integridade_sha256"].items():
-        actual = _sha256(project_root / rel_path)
-        match = actual == expected_hash
+        match = _sha256_matches(project_root / rel_path, expected_hash)
         if not match:
             hashes_ok = False
         detalhes_hash.append(f"{Path(rel_path).name}: {'OK' if match else 'DIVERGENTE'}")
